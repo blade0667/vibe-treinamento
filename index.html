@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vibe Eletronics · Treinamento Oficial de Vendedores</title>
+<meta name="description" content="Portal oficial de treinamento da Vibe Eletronics: 15 aulas rápidas em vídeo vertical sobre o App Vibe Loja, Ordens de Serviço, atendimento e operação das lojas.">
+<meta property="og:title" content="Vibe Eletronics · Treinamento Oficial de Vendedores">
+<meta property="og:description" content="15 aulas rápidas em vídeo vertical para dominar o App Vibe Loja, OS, garantias, caixa e atendimento.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#0b0520">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg0: #0b0520;
+  --bg1: #160b36;
+  --bg2: #2e1664;
+  --mint: #4ff0d2;
+  --cyan: #2fd8ff;
+  --violet: #a78bfa;
+  --orange: #fb923c;
+  --rose: #fb7185;
+  --text: #ffffff;
+  --muted: #c8bfe8;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(20, 11, 48, 0.78);
+  --line: rgba(167, 139, 250, 0.24);
+  --line-mint: rgba(79, 240, 210, 0.42);
+  --max: 1180px;
+  --gut: clamp(16px, 4vw, 36px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 500 15.5px/1.55 "Montserrat", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg0);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(62% 48% at 92% 4%, rgba(47, 216, 255, 0.18), transparent 62%),
+    radial-gradient(58% 58% at 6% 32%, rgba(124, 58, 237, 0.28), transparent 64%),
+    radial-gradient(55% 45% at 70% 94%, rgba(79, 240, 210, 0.12), transparent 60%),
+    linear-gradient(165deg, var(--bg0) 0%, var(--bg1) 52%, #130831 100%);
+}
+h1, h2, h3, .osw {
+  font-family: "Oswald", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  line-height: 1.08;
+}
+button, input { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+.wrap { width: min(var(--max), 100% - 2 * var(--gut)); margin-inline: auto; }
+
+/* TOPBAR GLASS */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 5, 32, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.18);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+.topbar-in {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(79, 240, 210, 0.25);
+}
+.brand-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.brand-txt strong {
+  font-family: "Oswald", sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.brand-txt span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(79, 240, 210, 0.12);
+  border: 1px solid var(--line-mint);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* HERO + PROGRESSO */
+.hero {
+  padding: clamp(28px, 5vw, 52px) 0 26px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  align-items: stretch;
+}
+@media (max-width: 880px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 12.5px/1 "Oswald", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(79, 240, 210, 0.1);
+  border: 1px solid rgba(79, 240, 210, 0.3);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: clamp(32px, 4.6vw, 54px);
+  margin-bottom: 12px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--mint) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-lead {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 54ch;
+  margin-bottom: 20px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--mint) 0%, var(--cyan) 100%);
+  color: #090418;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 28px rgba(79, 240, 210, 0.3);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(79, 240, 210, 0.42); }
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13.5px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.btn-glass:hover { border-color: var(--mint); background: rgba(79, 240, 210, 0.1); }
+
+/* CARD DE PROGRESSO GLASS */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px -12px rgba(0, 0, 0, 0.55);
+  padding: 20px;
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.prog-pct {
+  font-family: "Oswald", sans-serif;
+  font-size: 32px;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.prog-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet) 0%, var(--mint) 60%, var(--cyan) 100%);
+  transition: width 0.45s var(--ease);
+}
+.name-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(9, 4, 24, 0.55);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.name-input:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px rgba(79, 240, 210, 0.2);
+}
+
+/* FILTROS */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.16s ease;
+}
+.pill:hover { border-color: rgba(79, 240, 210, 0.5); color: #fff; }
+.pill.active {
+  background: rgba(79, 240, 210, 0.16);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+/* SEÇÕES E GRID DE AULAS */
+.track-sec { margin-bottom: 34px; }
+.track-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.track-title h2 { font-size: 22px; }
+.track-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  color: #e9d5ff;
+}
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.lesson-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.lesson-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 240, 210, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 34px -10px rgba(0, 0, 0, 0.6);
+}
+.lesson-card.done {
+  border-color: rgba(79, 240, 210, 0.48);
+  background: linear-gradient(180deg, rgba(79, 240, 210, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+.lc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lc-num {
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(47, 216, 255, 0.12);
+  border: 1px solid rgba(47, 216, 255, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+.lc-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge-new {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(251, 146, 60, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.55);
+  color: #fdba74;
+}
+.badge-done {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(79, 240, 210, 0.2);
+  border: 1px solid var(--mint);
+  color: var(--mint);
+}
+.lc-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+.lc-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  flex: 1;
+}
+.lc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+/* MODAL PLAYER VERTICAL 9:16 */
+.player-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 3, 18, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.player-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+.player-shell {
+  width: min(940px, 100%);
+  max-height: 94vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1b1040 0%, #110829 100%);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 28px 70px rgba(0, 0, 0, 0.72);
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.26s var(--ease);
+}
+.player-backdrop.open .player-shell {
+  transform: translateY(0) scale(1);
+}
+@media (max-width: 780px) {
+  .player-shell {
+    grid-template-columns: 1fr;
+    max-height: 95vh;
+  }
+}
+.player-stage {
+  background: #060312;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.player-stage video {
+  width: 100%;
+  max-height: 78vh;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+.player-info {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.player-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.btn-close-x {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.btn-close-x:hover { background: rgba(251, 113, 133, 0.25); border-color: var(--rose); }
+.cola-box {
+  background: rgba(9, 4, 24, 0.55);
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  border-radius: 16px;
+  padding: 14px 16px;
+  flex: 1;
+}
+.cola-box h4 {
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+.cola-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cola-box li {
+  font-size: 13.5px;
+  color: #e9e4fa;
+  padding-left: 16px;
+  position: relative;
+}
+.cola-box li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.player-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* RODAPÉ CONCLUSÃO */
+.finish-banner {
+  margin: 26px 0 48px;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(79, 240, 210, 0.13) 0%, rgba(124, 58, 237, 0.18) 100%);
+  border: 1px solid var(--line-mint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+footer {
+  text-align: center;
+  padding: 22px 16px 38px;
+  color: var(--muted);
+  font-size: 12.5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#">
+      <img src="img/icone.png" alt="Vibe Eletronics">
+      <div class="brand-txt">
+        <strong>Vibe Eletronics</strong>
+        <span>Portal de Treinamento</span>
+      </div>
+    </a>
+    <div class="top-pill" id="top-prog-pill">0 / 15 aulas</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Treinamento Oficial • Equipe de Vendas</div>
+        <h1>Domine o <em>Vibe Loja</em> e o atendimento no balcão</h1>
+        <p class="hero-lead">15 aulas curtas em vídeo vertical pensadas para assistir direto no celular ou no PC da loja. Seu progresso fica salvo automaticamente neste aparelho.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="btn-continuar">▶ Começar Aula 01</button>
+          <a class="btn-glass" href="#trilha-app">Ver todas as aulas</a>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="prog-head">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Seu progresso</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:2px;" id="prog-sub">0 de 15 aulas concluídas</div>
+          </div>
+          <div class="prog-pct" id="prog-pct">0%</div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <div style="font-size:12px;color:var(--muted);">Digite seu nome para registrar no aviso de conclusão para a gerência:</div>
+        <div class="name-box">
+          <input class="name-input" id="inp-nome-vend" type="text" placeholder="Seu nome (ex: João Silva)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="pills" id="filtros-trilha">
+      <button class="pill active" data-f="todas">Todas (15)</button>
+      <button class="pill" data-f="app">App Vibe Loja (7)</button>
+      <button class="pill" data-f="operacao">Operação &amp; Atendimento (8)</button>
+      <button class="pill" data-f="pendentes">Faltam assistir</button>
+    </div>
+  </div>
+
+  <div id="trilha-app" class="track-sec">
+    <div class="track-title">
+      <h2>Trilha 1 · App Vibe Loja</h2>
+      <span class="track-tag">Celular &amp; Computador do Balcão</span>
+    </div>
+    <div class="lessons-grid" id="grid-app"></div>
+  </div>
+
+  <div id="trilha-op" class="track-sec">
+    <div class="track-title">
+      <h2>Trilha 2 · Termos, Atendimento &amp; Operação</h2>
+      <span class="track-tag">Rotina de Loja &amp; Vendas</span>
+    </div>
+    <div class="lessons-grid" id="grid-op"></div>
+  </div>
+
+  <div class="finish-banner">
+    <div>
+      <h3 style="margin-bottom:4px;">Terminou de assistir o treinamento?</h3>
+      <p style="font-size:13.5px;color:var(--muted);" id="finish-msg">Conclua as 15 aulas e envie a confirmação para a gerência pelo WhatsApp.</p>
+    </div>
+    <button class="btn-primary" id="btn-wpp-gerencia">Enviar confirmação no WhatsApp</button>
+  </div>
+</main>
+
+<footer>
+  Vibe Eletronics · Armação dos Búzios, RJ · SAC: (22) 98183-7583 · Portal interno de treinamento
+</footer>
+
+<div class="player-backdrop" id="player-modal" aria-hidden="true">
+  <div class="player-shell" onclick="event.stopPropagation()">
+    <div class="player-stage">
+      <video id="player-video" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="player-info">
+      <div class="player-head">
+        <div>
+          <span class="lc-num" id="p-num">AULA 01</span>
+          <h3 id="p-titulo" style="margin-top:8px;font-size:24px;"></h3>
+          <div id="p-sub" style="font-size:13px;color:var(--muted);margin-top:3px;"></div>
+        </div>
+        <button class="btn-close-x" id="btn-fechar-player" title="Fechar">✕</button>
+      </div>
+
+      <div class="cola-box">
+        <h4>Pontos-chave desta aula</h4>
+        <ul id="p-pontos"></ul>
+      </div>
+
+      <div class="player-nav">
+        <button class="btn-glass" id="btn-prev-aula">← Anterior</button>
+        <button class="btn-glass" id="btn-toggle-done">✓ Marcar concluída</button>
+        <button class="btn-primary" id="btn-next-aula" style="margin-left:auto;">Próxima →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const AULAS = [
+  { id: '01', trilha: 'app', file: '01-Primeiros-passos.mp4', titulo: 'Primeiros passos', sub: 'Filial, operador, sincronização e menu', pontos: ['Confira sempre se o nome do operador no topo é o seu antes de gravar qualquer ação.', 'O app sincroniza sozinho a cada minuto, mas você pode atualizar na hora pelo botão de setas.', 'Troca de filial exige senha da gerência.'] },
+  { id: '02', trilha: 'app', file: '02-Lista-de-Pedidos.mp4', titulo: 'Lista de Pedidos', sub: 'Pedir reposição e dar baixa em entregas', pontos: ['Use a busca rápida por código ou nome para montar a fila e enviar tudo de uma vez.', 'Na aba Entregar, confira os itens que chegaram da separação antes de dar baixa.', 'Ações em lote facilitam marcar vários itens juntos.'] },
+  { id: '03', trilha: 'app', file: '03-Avaliando-o-aparelho.mp4', titulo: 'Avaliando o aparelho', sub: 'Testes na entrada e carregador C-Power 6M', pontos: ['Teste carregamento, botões, câmeras e tela na frente do cliente antes de abrir a OS.', 'Use o visor do C-Power 6M para identificar consumo de carga e possíveis curtos.', 'Registre qualquer avaria prévia na observação de entrada.'] },
+  { id: '04', trilha: 'app', file: '04-Abrindo-uma-OS.mp4', titulo: 'Abrindo uma OS', sub: 'Modelos 4G/5G, peças, prazo de entrega e fotos', novo: true, pontos: ['Selecione a marca e escolha o modelo na lista (com filtro 4G/5G quando existir) para puxar peças e preços.', 'Defina o Prazo de Entrega em 2 toques (Hoje/Amanhã + 17h–22h ou Outro). Prazos de hoje disparam alerta URGENTE na manutenção.', 'Banho químico: R$ 150 padrão, R$ 200 iPhone 14+/Linha S, R$ 100 junto com outra peça.', 'Envie o PDF no WhatsApp do cliente e a foto de entrada no grupo Manutenção.'] },
+  { id: '05', trilha: 'app', file: '05-Acompanhar-e-entregar.mp4', titulo: 'Acompanhar e entregar', sub: 'Trava de envio, autorização, WhatsApp e garantias', novo: true, pontos: ['OS em "Aguardando autorização" pulsa em laranja com o recado do técnico: clique em Avisar (Wpp) e depois em Autorizou ou Recusou.', 'OS em "Em envio para loja" fica travada até confirmar chegada: Receber Pronto ou Sem Reparo (o app lembra a cada 3h).', 'Ao confirmar recebimento, abre o modal do WhatsApp pronto com Técnico Responsável, nº da OS e valor.', 'Garantias múltiplas (Garantia 2x) preservam as datas originais de entrada e saída.', 'Nunca altere manualmente para "Retirado pelo cliente": use sempre o botão oficial Concluir Entrega + foto de saída.'] },
+  { id: '06', trilha: 'app', file: '06-Estoque-Catalogo-e-Fotos.mp4', titulo: 'Estoque, Catálogo e Fotos', sub: 'Consulta de peças, catálogo e backup de fotos', pontos: ['No Estoque de Peças você confere preço e disponibilidade em tempo real antes de prometer prazo.', 'No Catálogo, itens com cadeado estão indisponíveis no fornecedor.', 'Backup de Fotos guarda todas as fotos carimbadas de entrada e saída no celular.'] },
+  { id: '07', trilha: 'app', file: '07-No-computador-do-balcao.mp4', titulo: 'No computador do balcão', sub: 'Vibe Loja Desktop, atalhos e auto-impressão', novo: true, pontos: ['Alt+Tab devolve o cursor direto para o campo de busca.', 'Use o botão no topo esquerdo para recolher a barra lateral e ganhar espaço na tela.', 'OS abertas no celular imprimem sozinhas na térmica — nunca feche o programa completamente (o X só minimiza para a bandeja).', 'Pílula do topo avisa status da internet e atualizações rápidas (Aplicar agora).'] },
+  { id: '08', trilha: 'op', file: '08-Termos-da-OS.mp4', titulo: 'Termos da OS', sub: 'O que explicar antes do cliente assinar', pontos: ['Prazo padrão: 1 a 2 dias com peça em estoque; encomendas sob consulta.', 'Garantia de 1 mês apenas na peça nova instalada (não cobre quedas, trincas, manchas ou água).', 'Prazo de retirada: até 90 dias. SAC oficial: (22) 98183-7583.'] },
+  { id: '09', trilha: 'op', file: '09-Atendimento-ao-cliente.mp4', titulo: 'Atendimento ao cliente', sub: 'Postura, abordagem e conversão no balcão', pontos: ['Receba com agilidade, escute o problema completo e passe clareza sobre prazos e valores.', 'Ofereça película de proteção na troca de frontal para evitar perda de garantia.', 'Mantenha comunicação transparente pelo WhatsApp em todas as etapas.'] },
+  { id: '10', trilha: 'op', file: '10-Turno-e-loja.mp4', titulo: 'Turno e loja', sub: 'Abertura, organização, vitrine e passagem de turno', pontos: ['Produtos expostos limpos, conferidos e carregados.', 'Itens abertos para teste sempre voltam para a caixa.', 'Faça passagem de turno clara sobre OS urgentes e pendências.'] },
+  { id: '11', trilha: 'op', file: '11-Caixa-abrir-e-fechar.mp4', titulo: 'Caixa: abrir e fechar', sub: 'Conferência de fundo, sangria e fechamento', pontos: ['Confira o fundo de caixa na abertura e registre todas as saídas no Hiper.', 'Bata dinheiro, Pix e maquininhas no fechamento sem deixar divergências sem justificativa.'] },
+  { id: '12', trilha: 'op', file: '12-Garantia-de-produtos.mp4', titulo: 'Garantia de produtos', sub: 'Regras de troca, foto no grupo e SAC', pontos: ['Toda garantia de produto é registrada com foto no grupo e saída lançada no Hiper.', 'Entregue o flyer com o contato da loja. SAC: (22) 98183-7583 (seg–sex, sáb até 12h).'] },
+  { id: '13', trilha: 'op', file: '13-Carregadores-e-energia.mp4', titulo: 'Carregadores e energia', sub: 'Potência, compatibilidade e como indicar', pontos: ['Identifique o padrão do aparelho (USB-C, Lightning, Turbo/PD) antes de indicar.', 'Explique a diferença entre carregadores econômicos e originais/turbo certificados.'] },
+  { id: '14', trilha: 'op', file: '14-Peliculas-e-acessorios.mp4', titulo: 'Películas e acessórios', sub: 'Tipos de película, aplicação e venda casada', pontos: ['Conheça a diferença entre 3D, privacidade e hidrogel para indicar o melhor para cada cliente.', 'Sempre ofereça película e capa junto com trocas de tela ou celulares novos.'] },
+  { id: '15', trilha: 'op', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] }
+];
+
+const KEY_DONE = 'vibeTreinamento_done_v1';
+const KEY_NAME = 'vibeTreinamento_name_v1';
+let doneSet = new Set(JSON.parse(localStorage.getItem(KEY_DONE) || '[]'));
+let filtroAtual = 'todas';
+let aulaAbertaIdx = -1;
+
+const inpNome = document.getElementById('inp-nome-vend');
+inpNome.value = localStorage.getItem(KEY_NAME) || '';
+inpNome.addEventListener('input', () => localStorage.setItem(KEY_NAME, inpNome.value.trim()));
+
+function salvarDone() {
+  localStorage.setItem(KEY_DONE, JSON.stringify([...doneSet]));
+  atualizarProgresso();
+  renderGrids();
+}
+
+function atualizarProgresso() {
+  const n = doneSet.size;
+  const total = AULAS.length;
+  const pct = Math.round((n / total) * 100);
+  document.getElementById('top-prog-pill').textContent = `${n} / ${total} aulas`;
+  document.getElementById('prog-sub').textContent = `${n} de ${total} aulas concluídas`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('prog-fill').style.width = `${pct}%`;
+
+  const prox = AULAS.findIndex(a => !doneSet.has(a.id));
+  const btnCont = document.getElementById('btn-continuar');
+  if (prox === -1) {
+    btnCont.textContent = '✓ Rever Aula 01';
+    btnCont.onclick = () => abrirAula(0);
+    document.getElementById('finish-msg').textContent = 'Parabéns! Você concluiu todas as 15 aulas. Envie sua confirmação agora!';
+  } else {
+    btnCont.textContent = n === 0 ? '▶ Começar Aula 01' : `▶ Continuar Aula ${AULAS[prox].id}`;
+    btnCont.onclick = () => abrirAula(prox);
+    document.getElementById('finish-msg').textContent = `Você já concluiu ${n} de ${total} aulas. Ao terminar, avise a gerência pelo WhatsApp.`;
+  }
+}
+
+function cardHtml(a, idx) {
+  const isDone = doneSet.has(a.id);
+  return `
+    <button type="button" class="lesson-card ${isDone ? 'done' : ''}" onclick="abrirAula(${idx})">
+      <div class="lc-top">
+        <span class="lc-num">AULA ${a.id}</span>
+        <div class="lc-badges">
+          ${a.novo ? '<span class="badge-new">Atualizado</span>' : ''}
+          ${isDone ? '<span class="badge-done">✓ Feita</span>' : ''}
+        </div>
+      </div>
+      <div class="lc-title">${a.titulo}</div>
+      <div class="lc-sub">${a.sub}</div>
+      <div class="lc-foot">
+        <span>${isDone ? 'Assistir novamente' : 'Assistir aula'}</span>
+        <span>▶</span>
+      </div>
+    </button>
+  `;
+}
+
+function renderGrids() {
+  const secApp = document.getElementById('trilha-app');
+  const secOp = document.getElementById('trilha-op');
+  const gApp = document.getElementById('grid-app');
+  const gOp = document.getElementById('grid-op');
+
+  const filtra = (a) => {
+    if (filtroAtual === 'pendentes') return !doneSet.has(a.id);
+    if (filtroAtual === 'app') return a.trilha === 'app';
+    if (filtroAtual === 'operacao') return a.trilha === 'op';
+    return true;
+  };
+
+  const listApp = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'app' && filtra(a));
+  const listOp = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'op' && filtra(a));
+
+  secApp.style.display = listApp.length ? '' : 'none';
+  secOp.style.display = listOp.length ? '' : 'none';
+  gApp.innerHTML = listApp.map(({ a, i }) => cardHtml(a, i)).join('');
+  gOp.innerHTML = listOp.map(({ a, i }) => cardHtml(a, i)).join('');
+}
+
+const modal = document.getElementById('player-modal');
+const video = document.getElementById('player-video');
+
+function abrirAula(idx) {
+  if (idx < 0 || idx >= AULAS.length) return;
+  aulaAbertaIdx = idx;
+  const a = AULAS[idx];
+  document.getElementById('p-num').textContent = `AULA ${a.id} DE 15`;
+  document.getElementById('p-titulo').textContent = a.titulo;
+  document.getElementById('p-sub').textContent = a.sub;
+  document.getElementById('p-pontos').innerHTML = a.pontos.map(p => `<li>${p}</li>`).join('');
+  video.src = `videos/${a.file}`;
+  video.currentTime = 0;
+  atualizarBotoesPlayer();
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  video.play().catch(() => {});
+}
+
+function fecharPlayer() {
+  video.pause();
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function atualizarBotoesPlayer() {
+  if (aulaAbertaIdx < 0) return;
+  const a = AULAS[aulaAbertaIdx];
+  const isDone = doneSet.has(a.id);
+  const btnDone = document.getElementById('btn-toggle-done');
+  btnDone.textContent = isDone ? '✓ Concluída' : 'Marcar concluída';
+  btnDone.style.borderColor = isDone ? 'var(--mint)' : '';
+  btnDone.style.color = isDone ? 'var(--mint)' : '';
+  document.getElementById('btn-prev-aula').disabled = aulaAbertaIdx === 0;
+  document.getElementById('btn-next-aula').disabled = aulaAbertaIdx === AULAS.length - 1;
+}
+
+video.addEventListener('timeupdate', () => {
+  if (aulaAbertaIdx < 0 || !video.duration) return;
+  if (video.currentTime / video.duration >= 0.85) {
+    const id = AULAS[aulaAbertaIdx].id;
+    if (!doneSet.has(id)) {
+      doneSet.add(id);
+      salvarDone();
+      atualizarBotoesPlayer();
+    }
+  }
+});
+
+document.getElementById('btn-fechar-player').onclick = fecharPlayer;
+modal.addEventListener('click', fecharPlayer);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) fecharPlayer(); });
+
+document.getElementById('btn-toggle-done').onclick = () => {
+  if (aulaAbertaIdx < 0) return;
+  const id = AULAS[aulaAbertaIdx].id;
+  if (doneSet.has(id)) doneSet.delete(id);
+  else doneSet.add(id);
+  salvarDone();
+  atualizarBotoesPlayer();
+};
+document.getElementById('btn-prev-aula').onclick = () => abrirAula(aulaAbertaIdx - 1);
+document.getElementById('btn-next-aula').onclick = () => abrirAula(aulaAbertaIdx + 1);
+
+document.querySelectorAll('#filtros-trilha .pill').forEach(b => {
+  b.onclick = () => {
+    filtroAtual = b.dataset.f;
+    document.querySelectorAll('#filtros-trilha .pill').forEach(x => x.classList.toggle('active', x === b));
+    renderGrids();
+  };
+});
+
+document.getElementById('btn-wpp-gerencia').onclick = () => {
+  const nome = inpNome.value.trim() || 'Vendedor(a)';
+  const n = doneSet.size;
+  const txt = `Olá! Aqui é ${nome}. Concluí ${n} de ${AULAS.length} aulas do Treinamento Oficial Vibe Eletronics!`;
+  window.open(`https://wa.me/5522981837583?text=${encodeURIComponent(txt)}`, '_blank');
+};
+
+atualizarProgresso();
+renderGrids();
+</script>
+</body>
+</html>
