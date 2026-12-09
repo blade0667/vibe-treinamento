@@ -720,8 +720,36 @@ svg { display: block; flex-shrink: 0; }
 }
 .quiz-opt:disabled { cursor: default; }
 .quiz-opt.correct {
-  border-color: var(--mint);
-  background: var(--mint-soft);
+  border-color: rgba(79, 240, 210, 0.85);
+  background: rgba(79, 240, 210, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(79, 240, 210, 0.45),
+    0 0 26px rgba(79, 240, 210, 0.32);
+  animation: correctGlassGlow 0.55s ease-out;
+}
+.lesson-card-focus.quiz-hit {
+  border-color: rgba(79, 240, 210, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(79, 240, 210, 0.24),
+    0 0 34px rgba(79, 240, 210, 0.22);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+@keyframes correctGlassGlow {
+  0% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 0 0 1px rgba(79, 240, 210, 0.9),
+      0 0 42px rgba(79, 240, 210, 0.58);
+  }
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 0 0 1px rgba(79, 240, 210, 0.45),
+      0 0 26px rgba(79, 240, 210, 0.32);
+  }
 }
 .quiz-opt.wrong {
   border-color: var(--rose);
@@ -806,7 +834,7 @@ footer {
       <button type="button" class="mode-btn" data-mode="prova" onclick="setMode('prova')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Prova</span>
-        <span class="mode-count num" id="nav-cnt-quiz">0/8</span>
+        <span class="mode-count num" id="nav-cnt-quiz">0/20</span>
       </button>
     </nav>
 
@@ -934,7 +962,7 @@ footer {
     <div class="focused-shell">
       <div class="step-header">
         <div class="step-dots" id="quiz-dots"></div>
-        <span class="step-counter num" id="quiz-counter">Questão 1 de 8</span>
+        <span class="step-counter num" id="quiz-counter">Questão 1 de 20</span>
       </div>
 
       <div class="lesson-card-focus" id="quiz-card">
@@ -946,8 +974,8 @@ footer {
   <!-- ENVIO DE RELATÓRIO PARA A GERÊNCIA -->
   <section class="report-bar">
     <div>
-      <h3>Enviar resumo do treinamento para a gerência</h3>
-      <p id="report-msg">Seu progresso fica salvo neste aparelho. Ao concluir as aulas e a prova prática, envie a confirmação pelo WhatsApp.</p>
+      <h3>Enviar resumo do treinamento para o Rafael</h3>
+      <p id="report-msg">Seu progresso fica salvo neste aparelho. Ao concluir as aulas e a prova prática, envie a confirmação pelo WhatsApp para o Rafael (22) 98168-0038.</p>
     </div>
     <button type="button" class="btn-primary" id="btn-wpp-gerencia">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -966,7 +994,7 @@ const AULAS = [
   { id: '02', trilha: 'app', file: '02-Lista-de-Pedidos.mp4', titulo: 'Lista de Pedidos', sub: 'Pedir reposição e dar baixa em entregas', pontos: ['Use a busca rápida por código ou nome para montar a fila e enviar tudo de uma vez.', 'Na aba Entregar, confira os itens que chegaram da separação antes de dar baixa.', 'Ações em lote facilitam marcar vários itens juntos.'] },
   { id: '03', trilha: 'app', file: '03-Avaliando-o-aparelho.mp4', titulo: 'Avaliando o aparelho', sub: 'Testes na entrada e carregador C-Power 6M', pontos: ['Teste carregamento, botões, câmeras e tela na frente do cliente antes de abrir a OS.', 'Use o visor do C-Power 6M para identificar consumo de carga e possíveis curtos.', 'Registre qualquer avaria prévia na observação de entrada.'] },
   { id: '04', trilha: 'app', file: '04-Abrindo-uma-OS.mp4', titulo: 'Abrindo uma OS', sub: 'Modelos 4G/5G, peças, prazo de entrega e fotos', novo: true, pontos: ['Selecione a marca e escolha o modelo na lista (com filtro 4G/5G quando existir) para puxar peças e preços.', 'Defina o Prazo de Entrega em 2 toques (Hoje/Amanhã + 17h–22h ou Outro). Prazos de hoje disparam alerta URGENTE na manutenção.', 'Banho químico: R$ 150 padrão, R$ 200 iPhone 14+/Linha S, R$ 100 junto com outra peça.', 'Envie o PDF no WhatsApp do cliente e a foto de entrada no grupo Manutenção.'] },
-  { id: '05', trilha: 'app', file: '05-Acompanhar-e-entregar.mp4', titulo: 'Acompanhar e entregar', sub: 'Trava de envio, autorização, WhatsApp e garantias', novo: true, pontos: ['OS em "Aguardando autorização" pulsa em laranja com o recado do técnico: clique em Avisar (Wpp) e depois em Autorizou ou Recusou.', 'OS em "Em envio para loja" fica travada até confirmar chegada: Receber Pronto ou Sem Reparo (o app lembra a cada 3h).', 'Ao confirmar recebimento, abre o modal do WhatsApp pronto com Técnico Responsável, nº da OS e valor.', 'Garantias múltiplas (Garantia 2x) preservam as datas originais de entrada e saída.', 'Nunca altere manualmente para "Retirado pelo cliente": use sempre o botão oficial Concluir Entrega + foto de saída.'] },
+  { id: '05', trilha: 'app', file: '05-Acompanhar-e-entregar.mp4', titulo: 'Acompanhar e entregar', sub: 'Trava de envio, autorização, WhatsApp e garantias', novo: true, pontos: ['OS em "Aguardando autorização" pulsa em laranja com o recado do técnico: clique em Avisar (Wpp) e depois em Autorizou ou Recusou.', 'OS em "Em envio para loja" fica travada até confirmar chegada: Receber Pronto ou Sem Reparo (o app lembra a cada 3h).', 'Ao confirmar recebimento, abre o modal do WhatsApp pronto com Técnico Responsável, nº da OS e valor.', 'Garantias múltiplas (Garantia 2x) preservam as datas originais de entrada e saída.', 'Para entregar qualquer aparelho, use sempre o botão oficial Concluir Entrega + foto de saída no grupo Manutenção.'] },
   { id: '06', trilha: 'app', file: '06-Estoque-Catalogo-e-Fotos.mp4', titulo: 'Estoque, Catálogo e Fotos', sub: 'Consulta de peças, catálogo e backup de fotos', pontos: ['No Estoque de Peças você confere preço e disponibilidade em tempo real antes de prometer prazo.', 'No Catálogo, itens com cadeado estão indisponíveis no fornecedor.', 'Backup de Fotos guarda todas as fotos carimbadas de entrada e saída no celular.'] },
   { id: '07', trilha: 'app', file: '07-No-computador-do-balcao.mp4', titulo: 'No computador do balcão', sub: 'Vibe Loja Desktop, atalhos e auto-impressão', novo: true, pontos: ['Alt+Tab devolve o cursor direto para o campo de busca.', 'Use o botão no topo esquerdo para recolher a barra lateral e ganhar espaço na tela.', 'OS abertas no celular imprimem sozinhas na térmica — nunca feche o programa completamente (o X só minimiza para a bandeja).', 'Pílula do topo avisa status da internet e atualizações rápidas (Aplicar agora).'] },
   { id: '08', trilha: 'op', file: '08-Termos-da-OS.mp4', titulo: 'Termos da OS', sub: 'O que explicar antes do cliente assinar', pontos: ['Prazo padrão: 1 a 2 dias com peça em estoque; encomendas sob consulta.', 'Garantia de 1 mês apenas na peça nova instalada (não cobre quedas, trincas, manchas ou água).', 'Prazo de retirada: até 90 dias. SAC oficial: (22) 98183-7583.'] },
@@ -980,60 +1008,263 @@ const AULAS = [
 ];
 
 const QUIZ = [
+  /* --- MANUTENÇÃO: ENTRADA, DIAGNÓSTICOS E SAÍDA (1–8) --- */
   {
-    q: 'Um cliente deixou um iPhone 14 Pro molhado e também vai trocar a frontal na mesma OS. Quanto custa o Banho Químico?',
-    opts: ['R$ 200, porque iPhone 14+ sempre custa R$ 200', 'R$ 150, que é o valor padrão da loja', 'R$ 100, porque está junto com outra peça na mesma OS', 'Grátis, já está incluso na troca da tela'],
+    tema: 'Manutenção · Entrada',
+    q: 'Antes de abrir uma Ordem de Serviço no balcão, qual é o procedimento correto na frente do cliente?',
+    opts: [
+      'Abrir a OS primeiro para ganhar tempo e testar o aparelho só depois que o cliente sair',
+      'Testar carregamento, botões, câmeras e tela na frente do cliente e registrar qualquer avaria prévia na observação de entrada',
+      'Testar apenas o defeito que o cliente reclamou, sem mexer no restante do aparelho',
+      'Mandar direto para a bancada sem preencher observações, porque o técnico vai avaliar tudo'
+    ],
+    ok: 1,
+    why: 'Avaliar o aparelho junto com o cliente e anotar avarias prévias (trincas, riscos, botões ruins, sem sinal) protege a loja contra reclamações indevidas e dá contexto real ao técnico.'
+  },
+  {
+    tema: 'Manutenção · Diagnóstico',
+    q: 'Para que serve o carregador C-Power 6M no balcão durante a avaliação de entrada?',
+    opts: [
+      'Apenas para dar carga rápida nos celulares dos vendedores',
+      'Para identificar consumo de carga no visor e detectar possíveis curtos ou falhas no conector antes de abrir a OS',
+      'Para desbloquear senha de tela do cliente',
+      'Para testar películas de vidro e privacidade'
+    ],
+    ok: 1,
+    why: 'O visor do C-Power 6M mostra a corrente de carga em tempo real, ajudando a diferenciar um simples cabo/conector sujo de um curto na placa ou bateria zerada.'
+  },
+  {
+    tema: 'Manutenção · Entrada e Saída',
+    q: 'Qual é a regra obrigatória sobre fotos de aparelhos em Ordem de Serviço?',
+    opts: [
+      'Tirar foto apenas quando o aparelho chega com a tela trincada',
+      'Salvar a foto só na galeria pessoal do vendedor, sem enviar no grupo',
+      'Enviar foto de entrada ao receber o aparelho e foto de saída ao concluir a entrega, sempre no grupo Manutenção',
+      'Tirar foto apenas na saída, pois o PDF da OS já substitui a foto de entrada'
+    ],
     ok: 2,
-    why: 'A tabela tem três faixas: R$ 150 padrão, R$ 200 para iPhone 14+ e Linha S, e R$ 100 sempre que o banho químico entra em combo com outra peça na mesma OS — mesmo em modelos topo de linha.'
+    why: 'Tanto a foto de entrada quanto a foto de saída carimbada no grupo Manutenção comprovam o estado físico exato em que o aparelho entrou e saiu da loja.'
   },
   {
-    q: 'O motoboy trouxe um Moto G84 do laboratório, e no app a OS está em "Em envio para loja". O cliente já chegou para retirar. O que você faz primeiro?',
-    opts: ['Clica direto em Concluir Entrega para agilizar a fila', 'Confirma o recebimento na loja (Receber Pronto ou Sem Reparo) para destravar a OS', 'Abre Editar OS e troca o status para Retirado pelo cliente', 'Aguarda o lembrete de 3 horas aparecer para confirmar'],
+    tema: 'Manutenção · Prazo',
+    q: 'Ao abrir uma OS, você seleciona o Prazo de Entrega "Hoje" + "19h". O que acontece na bancada da manutenção?',
+    opts: [
+      'Nada muda na bancada, o prazo serve apenas para sair impresso no papel',
+      'A OS sobe para a seção PRAZO URGENTE com alerta sonoro e visual na tela do técnico',
+      'O sistema envia um WhatsApp automático para o cliente às 19h',
+      'A OS fica bloqueada e só pode ser aberta no dia seguinte'
+    ],
     ok: 1,
-    why: 'A trava de "Em envio para loja" bloqueia a entrega até o vendedor confirmar que o aparelho chegou fisicamente na loja. Ao clicar em Pronto ou Sem Reparo, o app libera o modal de WhatsApp e destrava a entrega.'
+    why: 'Prazos para hoje disparam prioridade máxima no App Manutenção. Por isso, só prometa prazo para o mesmo dia depois de conferir a peça em estoque e a fila real da bancada.'
   },
   {
-    q: 'Uma OS começou a pulsar em laranja com status "Aguardando autorização" e um recado do técnico pedindo aprovação de R$ 280. Você falou com o cliente e ele aprovou. Qual é o próximo clique?',
-    opts: ['Apagar o recado na observação técnica e digitar "Autorizado"', 'Clicar no botão "Autorizou" direto no card laranja', 'Criar uma nova OS com o novo valor', 'Mudar manualmente para "Pronto"'],
-    ok: 1,
-    why: 'O botão "Autorizou" devolve a OS automaticamente para "Em reparo" com o selo verde de aprovado na bancada, mantendo o recado técnico separado da observação técnica original.'
-  },
-  {
-    q: 'Ao abrir uma OS, você escolhe o prazo "Hoje" + "19h". O que acontece imediatamente no App Manutenção?',
-    opts: ['Nada muda, serve só para sair impresso no papel', 'A OS sobe para a seção PRAZO URGENTE com alerta sonoro e visual na tela do técnico', 'O sistema envia um WhatsApp automático para o cliente às 19h', 'A OS fica travada para edição'],
-    ok: 1,
-    why: 'Prazos para o mesmo dia disparam prioridade máxima na bancada (seção PRAZO URGENTE + aviso sonoro e brilho na borda). Por isso, só prometa prazo para hoje quando tiver certeza da peça e da fila.'
-  },
-  {
-    q: 'Você entregou um aparelho ao cliente mas esqueceu de dar baixa na hora. Ao abrir "Editar OS", por que o status "Retirado pelo cliente" não aparece mais na lista?',
-    opts: ['É um erro temporário de sincronização do app', 'Só aparece no computador do balcão, nunca no celular', 'Foi removido de propósito: toda entrega deve passar pelo botão oficial Concluir Entrega + foto de saída', 'Só a gerência pode marcar aparelhos como retirados'],
+    tema: 'Manutenção · Banho Químico',
+    q: 'Um cliente deixou um iPhone 14 Pro molhado e também vai trocar a frontal na mesma OS. Qual valor cobrar pelo Banho Químico?',
+    opts: [
+      'R$ 200, porque iPhone 14+ sempre custa R$ 200',
+      'R$ 150, que é o valor padrão da loja',
+      'R$ 100, porque está junto com outra peça na mesma OS',
+      'Grátis, já está incluso na troca da tela'
+    ],
     ok: 2,
-    why: 'A edição manual foi bloqueada para evitar entregas sem foto de saída e sem registro correto de data/operador. Sempre finalize pelo botão oficial "Concluir Entrega".'
+    why: 'A tabela oficial tem três valores: R$ 150 padrão, R$ 200 para iPhone 14+ e Samsung Linha S avulso, e R$ 100 sempre que o banho químico acompanha outra peça na mesma OS.'
   },
   {
-    q: 'Um aparelho volta pela segunda vez em garantia e ganha o selo "Garantia 2x". O que acontece com as datas da primeira entrada e primeira entrega?',
-    opts: ['São substituídas pela data de hoje', 'Ficam preservadas na linha do tempo de garantias da OS', 'São apagadas para zerar o prazo de 1 mês', 'Ficam visíveis apenas no computador da manutenção'],
+    tema: 'Manutenção · Autorização',
+    q: 'Uma OS começou a pulsar em laranja em "Aguardando autorização" com um recado do técnico sobre um reparo extra. Você falou com o cliente e ele aprovou. O que fazer no app?',
+    opts: [
+      'Apagar o recado na observação técnica e digitar "Autorizado"',
+      'Clicar em "Autorizou" direto no card laranja para devolver a OS à bancada com selo verde',
+      'Abrir uma segunda OS com o novo serviço',
+      'Mudar o status para "Pronto" para avisar o técnico'
+    ],
     ok: 1,
-    why: 'O histórico de múltiplas garantias guarda todas as passagens sem sobrescrever a data original de entrada nem a saída inicial, garantindo controle exato da garantia de 1 mês.'
+    why: 'O botão "Autorizou" devolve a OS automaticamente para "Em reparo" com selo verde na bancada, preservando o histórico separado da observação técnica.'
   },
   {
-    q: 'Qual é o número oficial do SAC da Vibe Eletronics que sai impresso nas OS e deve ser passado ao cliente?',
-    opts: ['(22) 99999-0000', '(22) 98183-7583', '(22) 98100-1234', 'O WhatsApp pessoal do vendedor que abriu a OS'],
+    tema: 'Manutenção · Trava de Envio',
+    q: 'O aparelho retornou do laboratório em "Em envio para loja" e o cliente já chegou para retirar. Qual é o primeiro passo obrigatório no app?',
+    opts: [
+      'Entregar o celular na hora e confirmar no sistema só no fim do expediente',
+      'Confirmar o recebimento na loja (Receber Pronto ou Sem Reparo) para destravar a OS, enviar o WhatsApp e só então Concluir Entrega com foto de saída',
+      'Aguardar o pop-up de lembrete de 3 horas aparecer para clicar',
+      'Pedir para o técnico mudar o status direto do laboratório'
+    ],
     ok: 1,
-    why: 'O canal oficial de pós-venda e SAC impresso em todas as OS e flyers é (22) 98183-7583 (segunda a sexta, e sábados até 12h).'
+    why: 'A trava de "Em envio para loja" garante que o vendedor conferiu fisicamente a chegada do aparelho, gera o WhatsApp correto (Pronto ou Sem Reparo) com Téc. Resp., OS e valor, e libera a entrega oficial.'
   },
   {
-    q: 'No Vibe Loja Desktop (computador do balcão), qual o jeito certo de voltar rápido para a busca e manter a impressão automática das OS funcionando?',
-    opts: ['Fechar o programa no X no fim de cada atendimento', 'Usar Alt+Tab para devolver o cursor à busca e nunca encerrar o app (o X só minimiza para a bandeja)', 'Apertar F5 antes de cada impressão', 'Abrir duas janelas do programa ao mesmo tempo'],
+    tema: 'Manutenção · Operação',
+    q: 'Sobre operador logado e computador do balcão (Vibe Loja Desktop), qual conduta está correta?',
+    opts: [
+      'Usar o login do colega que já estava aberto e fechar o programa no X ao terminar cada atendimento',
+      'Conferir sempre se o operador no topo é o seu nome, usar Alt+Tab para voltar à busca e nunca encerrar o programa (o X apenas minimiza para manter a auto-impressão)',
+      'Desativar a impressão automática e imprimir tudo manualmente pelo navegador',
+      'Trocar de filial livremente no menu sempre que quiser consultar outra loja'
+    ],
     ok: 1,
-    why: 'O Vibe Loja Desktop escuta novas OS abertas no celular para imprimir na térmica automaticamente. O botão X apenas minimiza para a bandeja, e Alt+Tab coloca o cursor pronto no campo de busca.'
+    why: 'Nunca registre ações no nome de outro operador. No computador do balcão, manter o app rodando na bandeja garante a impressão automática das OS abertas no celular.'
+  },
+
+  /* --- TERMOS E GARANTIAS DE MANUTENÇÃO (9–11) --- */
+  {
+    tema: 'Garantia de Manutenção',
+    q: 'Qual é o prazo e a cobertura oficial da garantia de manutenção que deve ser explicada antes do cliente assinar a OS?',
+    opts: [
+      '3 meses cobrindo o aparelho inteiro, inclusive quedas acidentais',
+      '1 mês apenas na peça nova instalada, não cobrindo quedas, trincas, manchas na tela ou contato com água',
+      '15 dias apenas se o cliente comprar película junto',
+      '1 ano de garantia total em qualquer serviço'
+    ],
+    ok: 1,
+    why: 'A garantia de manutenção é de 1 mês exclusivamente sobre a peça nova instalada. Danos físicos (queda, trinca, mancha, pressão) e líquidos anulam a garantia.'
+  },
+  {
+    tema: 'Termos da OS',
+    q: 'Qual é o prazo padrão de serviço (com peça em estoque) e o prazo máximo para o cliente retirar o aparelho pronto na loja?',
+    opts: [
+      'Prazo padrão de 7 dias úteis e retirada em até 30 dias',
+      'Prazo padrão de 1 a 2 dias com peça em estoque (encomendas sob consulta) e prazo de retirada de até 90 dias',
+      'Sempre no mesmo dia em até 2 horas e retirada em até 15 dias',
+      'Prazo indefinido e guarda eterna na loja sem limite de dias'
+    ],
+    ok: 1,
+    why: 'Alinhar 1 a 2 dias para peças em estoque (ou sob consulta para encomenda) e o limite de 90 dias de retirada evita atrito e garante transparência na assinatura da OS.'
+  },
+  {
+    tema: 'Garantia de Manutenção',
+    q: 'Um aparelho retorna pela segunda vez em garantia e recebe o selo "Garantia 2x". O que acontece com as datas da primeira entrada e primeira entrega?',
+    opts: [
+      'São apagadas para zerar o prazo de 1 mês',
+      'São substituídas pela data atual',
+      'Ficam preservadas na linha do tempo de garantias da OS para controle e auditoria',
+      'Ficam visíveis apenas no caixa'
+    ],
+    ok: 2,
+    why: 'O histórico de múltiplas garantias preserva todas as passagens sem sobrescrever as datas originais de entrada e saída, mantendo o controle exato do prazo de 1 mês.'
+  },
+
+  /* --- GARANTIAS DE PRODUTOS E SAC (12–13) --- */
+  {
+    tema: 'Garantia de Produtos',
+    q: 'Ao realizar uma troca em garantia de produto (acessório/carregador/fone), qual é o procedimento completo obrigatório?',
+    opts: [
+      'Apenas entregar um produto novo da prateleira e jogar o defeituoso fora',
+      'Registrar a garantia com foto no grupo, lançar a saída no Hiper e entregar o flyer com o contato da loja',
+      'Anotar num papel avulso no balcão sem lançar no Hiper',
+      'Pedir para o cliente resolver direto com o fabricante'
+    ],
+    ok: 1,
+    why: 'Toda garantia de produto precisa de rastreio de estoque e auditoria: foto no grupo, lançamento de saída no Hiper e entrega do flyer oficial com os contatos da loja.'
+  },
+  {
+    tema: 'SAC Oficial',
+    q: 'Qual é o telefone oficial do SAC impresso nas OS e nos flyers, e qual o horário de atendimento?',
+    opts: [
+      '(22) 98183-7583 — atendimento de segunda a sexta, e sábados até 12h',
+      '(22) 98183-7583 — atendimento 24 horas inclusive domingos e feriados',
+      'O número pessoal do vendedor que fez a venda ou abriu a OS',
+      'Não existe SAC unificado, cada cliente procura o técnico diretamente'
+    ],
+    ok: 0,
+    why: 'O canal oficial de pós-venda e SAC da Vibe Eletronics é (22) 98183-7583, com atendimento de segunda a sexta e sábados até 12h.'
+  },
+
+  /* --- VENDAS E POSTURA NO BALCÃO (14–16) --- */
+  {
+    tema: 'Vendas · Venda Casada',
+    q: 'Um cliente acabou de aprovar a troca da tela frontal do celular. Qual oferta adicional é essencial fazer no balcão e por quê?',
+    opts: [
+      'Não oferecer nada para não parecer insistente',
+      'Oferecer película de proteção (e capa se precisar), explicando que trincas ou quedas fazem perder a garantia da tela nova',
+      'Oferecer apenas fone de ouvido Bluetooth',
+      'Dar a película de graça sem consultar a gerência'
+    ],
+    ok: 1,
+    why: 'A película protege o investimento do cliente e evita dor de cabeça futura com perda de garantia por trinca — é uma venda consultiva que aumenta o ticket e protege o pós-venda.'
+  },
+  {
+    tema: 'Vendas · Produtos',
+    q: 'Um cliente pede um carregador para celular novo com entrada USB-C que suporta carregamento rápido. Qual é a abordagem correta?',
+    opts: [
+      'Entregar o cabo mais barato da vitrine sem perguntar o modelo do aparelho',
+      'Identificar o padrão do aparelho (USB-C, Lightning, Turbo/PD) e explicar a diferença entre opções econômicas e originais/turbo certificados',
+      'Dizer que qualquer carregador serve igual para todos os celulares',
+      'Vender apenas o cabo e esquecer de conferir a potência da fonte'
+    ],
+    ok: 1,
+    why: 'Indicar a potência e o padrão certos (PD/Turbo, USB-C ou Lightning) evita retorno de garantia por aquecimento ou carga lenta e gera confiança técnica no atendimento.'
+  },
+  {
+    tema: 'Postura e Atendimento',
+    q: 'Qual postura representa o padrão de atendimento da Vibe Eletronics no balcão e no WhatsApp?',
+    opts: [
+      'Deixar o cliente esperando enquanto resolve assuntos pessoais no celular',
+      'Receber com agilidade, escutar o problema completo, ser transparente sobre prazos e valores e manter comunicação clara pelo WhatsApp em cada etapa',
+      'Prometer qualquer prazo curto só para fechar a venda, mesmo sabendo que não vai ficar pronto',
+      'Falar termos técnicos difíceis para o cliente não fazer perguntas'
+    ],
+    ok: 1,
+    why: 'Agilidade, escuta ativa e transparência real em prazos e valores evitam reclamações, aumentam a conversão e fidelizam o cliente.'
+  },
+
+  /* --- LIMPEZA, VITRINE E TURNO (17–18) --- */
+  {
+    tema: 'Limpeza e Organização',
+    q: 'Você abriu a embalagem de um fone ou carregador para testar com um cliente que decidiu não levar. O que fazer imediatamente após o atendimento?',
+    opts: [
+      'Deixar aberto em cima do balcão para testar com o próximo cliente',
+      'Guardar novamente na caixa original, conferir a integridade e devolver ao local certo na vitrine limpa e organizada',
+      'Jogar a caixa fora e deixar o item solto na gaveta',
+      'Esperar o colega do próximo turno organizar'
+    ],
+    ok: 1,
+    why: 'Produtos expostos devem estar sempre limpos, conferidos e carregados, e todo item aberto para teste volta imediatamente para sua caixa — loja bagunçada reduz vendas e gera perdas.'
+  },
+  {
+    tema: 'Passagem de Turno',
+    q: 'Na troca de turno entre vendedores, qual informação NÃO pode faltar?',
+    opts: [
+      'Apenas entregar a chave da loja e ir embora',
+      'Passar com clareza as OS urgentes (prazo de hoje), pendências de autorização, aparelhos em trânsito e recados importantes de clientes',
+      'Falar apenas quanto vendeu em dinheiro',
+      'Deixar o próximo vendedor descobrir tudo sozinho olhando o sistema'
+    ],
+    ok: 1,
+    why: 'Uma passagem de turno clara sobre OS urgentes, autorizações pendentes e clientes aguardando evita atrasos, retrabalho e falhas de comunicação.'
+  },
+
+  /* --- PROCEDIMENTOS DE CAIXA (19–20) --- */
+  {
+    tema: 'Caixa · Abertura e Sangria',
+    q: 'Ao abrir o caixa e durante o expediente, qual é a regra obrigatória no Hiper?',
+    opts: [
+      'Confiar no valor que o turno anterior anotou sem contar o dinheiro',
+      'Conferir fisicamente o fundo de caixa na abertura e registrar todas as saídas e sangrias no Hiper no momento em que acontecem',
+      'Tirar dinheiro do caixa para pagar despesas pequenas e anotar só de cabeça',
+      'Lançar as saídas apenas no final da semana'
+    ],
+    ok: 1,
+    why: 'Conferir o fundo na abertura e lançar cada saída/sangria no Hiper garante controle financeiro exato e evita quebras de caixa no fechamento.'
+  },
+  {
+    tema: 'Caixa · Fechamento',
+    q: 'No fechamento do caixa ao final do expediente, o que deve ser conferido antes de encerrar?',
+    opts: [
+      'Contar apenas as notas de dinheiro, porque Pix e cartão caem automático',
+      'Bater dinheiro em espécie, comprovantes de Pix e totais das maquininhas de cartão com o Hiper, sem deixar nenhuma divergência sem justificativa',
+      'Fechar o caixa mesmo faltando valor e compensar no dia seguinte',
+      'Somar apenas as vendas de manutenção e ignorar acessórios'
+    ],
+    ok: 1,
+    why: 'Um fechamento seguro confere 100% dos meios de pagamento (dinheiro, Pix e maquininhas) contra o sistema Hiper, registrando e justificando imediatamente qualquer diferença.'
   }
 ];
 
 const KEY_DONE = 'vibeTreinamento_done_v1';
 const KEY_NAME = 'vibeTreinamento_name_v1';
 const KEY_SIM  = 'vibeTreinamento_sim_v1';
-const KEY_QUIZ = 'vibeTreinamento_quiz_v1';
+const KEY_QUIZ = 'vibeTreinamento_quiz_v2';
 
 let doneSet = new Set(JSON.parse(localStorage.getItem(KEY_DONE) || '[]'));
 let simDoneSet = new Set(JSON.parse(localStorage.getItem(KEY_SIM) || '[]'));
@@ -1091,8 +1322,8 @@ function setMode(mode) {
     renderSimulador();
   } else {
     document.getElementById('player-video').pause();
-    h.textContent = 'Prova Prática de Balcão — 8 cenários reais';
-    l.textContent = 'Cada resposta explica o porquê da regra na operação da Vibe Eletronics.';
+    h.textContent = 'Prova Prática de Balcão — 20 cenários reais';
+    l.textContent = 'Manutenção (entrada, diagnóstico e saída), garantias, vendas, postura, limpeza e caixa.';
     renderQuiz();
   }
 }
@@ -1101,25 +1332,25 @@ function atualizarMetricas() {
   const nVid = doneSet.size;
   const nSim = simDoneSet.size;
   const qOk = quizBest ? quizBest.score : 0;
-  const totalUnidades = AULAS.length + 5 + (quizBest ? 1 : 0);
+  const totalQ = QUIZ.length;
   const feitas = nVid + nSim + (quizBest ? 1 : 0);
   const pct = Math.round((feitas / (AULAS.length + 5 + 1)) * 100);
 
   document.getElementById('nav-cnt-vid').textContent = `${nVid}/15`;
   document.getElementById('nav-cnt-sim').textContent = `${nSim}/5`;
-  document.getElementById('nav-cnt-quiz').textContent = quizBest ? `${qOk}/8` : '0/8';
+  document.getElementById('nav-cnt-quiz').textContent = quizBest ? `${qOk}/${totalQ}` : `0/${totalQ}`;
 
   document.getElementById('m-videos').textContent = `${nVid}/15`;
   document.getElementById('m-sims').textContent = `${nSim}/5`;
-  document.getElementById('m-quiz').textContent = quizBest ? `${qOk}/8` : '—';
+  document.getElementById('m-quiz').textContent = quizBest ? `${qOk}/${totalQ}` : '—';
   document.getElementById('m-pct').textContent = `${pct}%`;
   document.getElementById('m-fill').style.width = `${pct}%`;
 
   const msg = document.getElementById('report-msg');
-  if (nVid === 15 && nSim === 5 && quizBest && quizBest.score >= 6) {
-    msg.textContent = `Treinamento completo (${nVid}/15 vídeos, ${nSim}/5 práticas, nota ${quizBest.score}/8 na prova). Já pode enviar sua confirmação para a gerência.`;
+  if (nVid === 15 && nSim === 5 && quizBest && quizBest.score >= 15) {
+    msg.textContent = `Treinamento completo (${nVid}/15 vídeos, ${nSim}/5 práticas, nota ${quizBest.score}/${totalQ} na prova). Envie sua confirmação para o Rafael (22) 98168-0038.`;
   } else {
-    msg.textContent = `Progresso atual: ${nVid}/15 aulas, ${nSim}/5 simulações e ${quizBest ? quizBest.score + '/8 na prova' : 'prova pendente'}. Você pode enviar o resumo a qualquer momento.`;
+    msg.textContent = `Progresso atual: ${nVid}/15 aulas, ${nSim}/5 simulações e ${quizBest ? quizBest.score + '/' + totalQ + ' na prova' : 'prova pendente'}. Ao finalizar, envie para o Rafael (22) 98168-0038.`;
   }
 }
 
@@ -1411,7 +1642,7 @@ function renderSimulador() {
   } else {
     const g = simState.garantiaPassagem;
     body = `
-      <h2>5. Múltiplas Garantias e Regra do "Retirado"</h2>
+      <h2>5. Múltiplas Garantias e Procedimento Oficial de Saída</h2>
       <p class="focus-intro">Veja como o app preserva o histórico original quando um aparelho volta mais de uma vez em garantia.</p>
       <div class="sim-frame">
         <div class="sim-bar"><span>Linha do Tempo · OS #4790</span><span class="sim-badge">simulação</span></div>
@@ -1435,7 +1666,7 @@ function renderSimulador() {
         </div>
       </div>
       <div class="causal-note warn">
-        <strong>Regra obrigatória de saída:</strong> O status "Retirado pelo cliente" foi removido da edição manual. Toda saída — normal ou garantia — precisa passar pelo botão oficial <strong>Concluir Entrega</strong> com foto de saída no grupo Manutenção.
+        <strong>Procedimento obrigatório de saída:</strong> Toda entrega ao cliente — serviço normal ou garantia — deve ser finalizada pelo botão oficial <strong>Concluir Entrega</strong> com foto de saída enviada no grupo Manutenção.
       </div>
     `;
   }
@@ -1492,19 +1723,22 @@ function renderQuiz() {
   document.getElementById('quiz-counter').textContent = quizFinished ? 'Resultado final' : `Questão ${quizIdx + 1} de ${QUIZ.length}`;
 
   const card = document.getElementById('quiz-card');
+  const acertouAtual = quizAnswered && quizSelected === QUIZ[quizIdx]?.ok && !quizFinished;
+  card.classList.toggle('quiz-hit', Boolean(acertouAtual));
+
   if (quizFinished) {
-    const aprovado = quizScore >= 6;
+    const aprovado = quizScore >= 15;
     card.innerHTML = `
-      <h2>${aprovado ? 'Aprovado na Prova de Balcão' : 'Vale revisar os fluxos e tentar de novo'}</h2>
+      <h2>${aprovado ? 'Aprovado na Prova de Balcão' : 'Vale revisar os pontos e tentar de novo'}</h2>
       <p class="focus-intro">Você acertou <strong class="num" style="color:var(--mint);">${quizScore} de ${QUIZ.length}</strong> cenários reais da operação Vibe Eletronics.</p>
       <div class="causal-note ${aprovado ? '' : 'warn'}">
         ${aprovado
-          ? 'Excelente domínio dos fluxos novos (Prazo de Entrega, Aguardando Autorização, Trava de Envio, Banho Químico e Garantias). Clique abaixo para enviar seu resultado para a gerência pelo WhatsApp.'
-          : 'A meta mínima recomendada é 6/8. Revise as aulas 04, 05 e 07 ou passe pelo Simulador e refaça a prova em 2 minutos.'}
+          ? 'Excelente domínio das diretrizes de manutenção, garantias, vendas, postura, limpeza e caixa. Clique abaixo para enviar seu resultado no WhatsApp do Rafael (22) 98168-0038.'
+          : 'A meta recomendada é 15/20 (75%). Revise as aulas correspondentes ou o Simulador e refaça a prova.'}
       </div>
       <div class="focus-footer">
         <button type="button" class="btn-secondary" onclick="reiniciarQuiz()">Refazer prova</button>
-        <button type="button" class="btn-primary" onclick="enviarWhatsAppGerencia()">Enviar resultado no WhatsApp</button>
+        <button type="button" class="btn-primary" onclick="enviarWhatsAppGerencia()">Enviar para o Rafael no WhatsApp</button>
       </div>
     `;
     return;
@@ -1533,6 +1767,7 @@ function renderQuiz() {
   ` : '';
 
   card.innerHTML = `
+    <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px;">${q.tema}</div>
     <h2 style="font-size:21px;margin-bottom:14px;">${q.q}</h2>
     <div class="quiz-options">${optsHtml}</div>
     ${feedbackHtml}
@@ -1546,14 +1781,14 @@ function renderQuiz() {
   `;
 }
 
-/* ==================== WHATSAPP GERÊNCIA ==================== */
+/* ==================== WHATSAPP RAFAEL ==================== */
 function enviarWhatsAppGerencia() {
   const nome = (inpNome.value || '').trim() || 'Vendedor(a)';
   const nVid = doneSet.size;
   const nSim = simDoneSet.size;
-  const notaTxt = quizBest ? `${quizBest.score}/8` : 'ainda não realizada';
-  const msg = `Olá! Sou ${nome} e atualizei meu Treinamento Vibe Loja:\n• Aulas em vídeo: ${nVid}/15\n• Simulador de Balcão: ${nSim}/5\n• Prova Prática: ${notaTxt}`;
-  window.open(`https://wa.me/5522981837583?text=${encodeURIComponent(msg)}`, '_blank');
+  const notaTxt = quizBest ? `${quizBest.score}/${QUIZ.length}` : 'ainda não realizada';
+  const msg = `Olá Rafael! Sou ${nome} e finalizei o Treinamento Vibe Loja:\n• Aulas em vídeo: ${nVid}/15\n• Simulador de Balcão: ${nSim}/5\n• Prova Prática: ${notaTxt}`;
+  window.open(`https://wa.me/5522981680038?text=${encodeURIComponent(msg)}`, '_blank');
 }
 document.getElementById('btn-wpp-gerencia').addEventListener('click', enviarWhatsAppGerencia);
 
