@@ -719,6 +719,16 @@ svg { display: block; flex-shrink: 0; }
   background: var(--surface-2);
 }
 .quiz-opt:disabled { cursor: default; }
+.quiz-opt.selected {
+  border-color: var(--cyan);
+  background: rgba(47, 216, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.quiz-opt.selected .opt-letter {
+  background: var(--cyan);
+  color: #061820;
+  border-color: var(--cyan);
+}
 .quiz-opt.correct {
   border-color: rgba(79, 240, 210, 0.85);
   background: rgba(79, 240, 210, 0.16);
@@ -1046,16 +1056,16 @@ const QUIZ = [
     why: 'Tanto a foto de entrada quanto a foto de saída carimbada no grupo Manutenção comprovam o estado físico exato em que o aparelho entrou e saiu da loja.'
   },
   {
-    tema: 'Manutenção · Prazo',
-    q: 'Ao abrir uma OS, você seleciona o Prazo de Entrega "Hoje" + "19h". O que acontece na bancada da manutenção?',
+    tema: 'Manutenção · Prazo de Entrega',
+    q: 'Um cliente pede o celular pronto para hoje ainda. Qual é a conduta correta ao definir o Prazo de Entrega na abertura da OS?',
     opts: [
-      'Nada muda na bancada, o prazo serve apenas para sair impresso no papel',
-      'A OS sobe para a seção PRAZO URGENTE com alerta sonoro e visual na tela do técnico',
-      'O sistema envia um WhatsApp automático para o cliente às 19h',
-      'A OS fica bloqueada e só pode ser aberta no dia seguinte'
+      'Marcar "Hoje" sempre para agradar o cliente, mesmo sem conferir o estoque',
+      'Só prometer e marcar prazo para "Hoje" após conferir que a peça está disponível em estoque e que o prazo é viável para a entrega no horário combinado',
+      'Nunca preencher o campo de prazo de entrega na OS',
+      'Anotar o horário apenas num papel solto no balcão sem colocar na OS'
     ],
     ok: 1,
-    why: 'Prazos para hoje disparam prioridade máxima no App Manutenção. Por isso, só prometa prazo para o mesmo dia depois de conferir a peça em estoque e a fila real da bancada.'
+    why: 'Prometer prazo para o mesmo dia sem checar estoque e fila gera atraso e desgaste com o cliente. Sempre confira a disponibilidade antes de marcar "Hoje".'
   },
   {
     tema: 'Manutenção · Banho Químico',
@@ -1074,39 +1084,39 @@ const QUIZ = [
     q: 'Uma OS começou a pulsar em laranja em "Aguardando autorização" com um recado do técnico sobre um reparo extra. Você falou com o cliente e ele aprovou. O que fazer no app?',
     opts: [
       'Apagar o recado na observação técnica e digitar "Autorizado"',
-      'Clicar em "Autorizou" direto no card laranja para devolver a OS à bancada com selo verde',
+      'Clicar em "Autorizou" direto no card laranja para liberar a continuação do reparo',
       'Abrir uma segunda OS com o novo serviço',
       'Mudar o status para "Pronto" para avisar o técnico'
     ],
     ok: 1,
-    why: 'O botão "Autorizou" devolve a OS automaticamente para "Em reparo" com selo verde na bancada, preservando o histórico separado da observação técnica.'
+    why: 'O botão "Autorizou" devolve a OS automaticamente para "Em reparo" com a aprovação registrada, mantendo o histórico limpo e separado da observação técnica.'
   },
   {
-    tema: 'Manutenção · Trava de Envio',
-    q: 'O aparelho retornou do laboratório em "Em envio para loja" e o cliente já chegou para retirar. Qual é o primeiro passo obrigatório no app?',
+    tema: 'Manutenção · Recebimento na Loja',
+    q: 'O motoboy acabou de trazer um aparelho do laboratório, e no app a OS está em "Em envio para loja". Qual é o passo a passo correto ao receber esse aparelho?',
     opts: [
-      'Entregar o celular na hora e confirmar no sistema só no fim do expediente',
-      'Confirmar o recebimento na loja (Receber Pronto ou Sem Reparo) para destravar a OS, enviar o WhatsApp e só então Concluir Entrega com foto de saída',
-      'Aguardar o pop-up de lembrete de 3 horas aparecer para clicar',
-      'Pedir para o técnico mudar o status direto do laboratório'
+      'Guardar o aparelho na gaveta e só mexer no app quando o cliente aparecer na loja',
+      'Conferir o aparelho fisicamente, confirmar o recebimento no app (Receber Pronto ou Sem Reparo), enviar a mensagem de WhatsApp avisando o cliente e guardar o aparelho em local seguro',
+      'Aguardar o pop-up de lembrete de 3 horas aparecer para confirmar o recebimento',
+      'Concluir a entrega imediatamente no app mesmo antes do cliente chegar'
     ],
     ok: 1,
-    why: 'A trava de "Em envio para loja" garante que o vendedor conferiu fisicamente a chegada do aparelho, gera o WhatsApp correto (Pronto ou Sem Reparo) com Téc. Resp., OS e valor, e libera a entrega oficial.'
+    why: 'Confirmar o recebimento assim que o aparelho chega destrava a OS, dispara o WhatsApp correto (Pronto ou Sem Reparo) com Téc. Resp., nº da OS e valor, e garante que o cliente seja avisado rápido.'
   },
   {
-    tema: 'Manutenção · Operação',
-    q: 'Sobre operador logado e computador do balcão (Vibe Loja Desktop), qual conduta está correta?',
+    tema: 'Manutenção · Estoque e Operador',
+    q: 'Antes de passar orçamento e prazo de uma troca de peça no balcão, o que você precisa conferir no App Vibe Loja?',
     opts: [
-      'Usar o login do colega que já estava aberto e fechar o programa no X ao terminar cada atendimento',
-      'Conferir sempre se o operador no topo é o seu nome, usar Alt+Tab para voltar à busca e nunca encerrar o programa (o X apenas minimiza para manter a auto-impressão)',
-      'Desativar a impressão automática e imprimir tudo manualmente pelo navegador',
-      'Trocar de filial livremente no menu sempre que quiser consultar outra loja'
+      'Pode usar o login do colega que já estava aberto e passar o preço de cabeça',
+      'Conferir se o operador no topo é o seu nome e consultar o Estoque de Peças em tempo real para confirmar preço e disponibilidade antes de prometer prazo',
+      'Consultar apenas o Catálogo, mesmo itens com cadeado',
+      'Abrir a OS primeiro sem informar o valor ao cliente'
     ],
     ok: 1,
-    why: 'Nunca registre ações no nome de outro operador. No computador do balcão, manter o app rodando na bandeja garante a impressão automática das OS abertas no celular.'
+    why: 'Nunca registre ações no nome de outro operador, e sempre confira preço e disponibilidade no Estoque de Peças em tempo real antes de fechar prazo com o cliente.'
   },
 
-  /* --- TERMOS E GARANTIAS DE MANUTENÇÃO (9–11) --- */
+  /* --- TERMOS, GARANTIAS E SAÍDA (9–13) --- */
   {
     tema: 'Garantia de Manutenção',
     q: 'Qual é o prazo e a cobertura oficial da garantia de manutenção que deve ser explicada antes do cliente assinar a OS?',
@@ -1132,19 +1142,17 @@ const QUIZ = [
     why: 'Alinhar 1 a 2 dias para peças em estoque (ou sob consulta para encomenda) e o limite de 90 dias de retirada evita atrito e garante transparência na assinatura da OS.'
   },
   {
-    tema: 'Garantia de Manutenção',
-    q: 'Um aparelho retorna pela segunda vez em garantia e recebe o selo "Garantia 2x". O que acontece com as datas da primeira entrada e primeira entrega?',
+    tema: 'Manutenção · Saída e Entrega',
+    q: 'O cliente chegou na loja para retirar o celular consertado. Qual é o passo a passo correto para concluir a entrega?',
     opts: [
-      'São apagadas para zerar o prazo de 1 mês',
-      'São substituídas pela data atual',
-      'Ficam preservadas na linha do tempo de garantias da OS para controle e auditoria',
-      'Ficam visíveis apenas no caixa'
+      'Entregar o celular rápido no balcão e dar baixa no app apenas no final do turno',
+      'Testar o serviço realizado na frente do cliente, receber o pagamento, tirar e enviar a foto de saída no grupo Manutenção e finalizar pelo botão Concluir Entrega',
+      'Pedir para o cliente testar em casa e não tirar foto de saída',
+      'Apenas entregar o aparelho sem registrar a saída no app'
     ],
-    ok: 2,
-    why: 'O histórico de múltiplas garantias preserva todas as passagens sem sobrescrever as datas originais de entrada e saída, mantendo o controle exato do prazo de 1 mês.'
+    ok: 1,
+    why: 'Testar na frente do cliente confirma o funcionamento perfeito, e a foto de saída + Concluir Entrega registram oficialmente o estado do aparelho, o operador e a data de retirada.'
   },
-
-  /* --- GARANTIAS DE PRODUTOS E SAC (12–13) --- */
   {
     tema: 'Garantia de Produtos',
     q: 'Ao realizar uma troca em garantia de produto (acessório/carregador/fone), qual é o procedimento completo obrigatório?',
@@ -1158,16 +1166,16 @@ const QUIZ = [
     why: 'Toda garantia de produto precisa de rastreio de estoque e auditoria: foto no grupo, lançamento de saída no Hiper e entrega do flyer oficial com os contatos da loja.'
   },
   {
-    tema: 'SAC Oficial',
-    q: 'Qual é o telefone oficial do SAC impresso nas OS e nos flyers, e qual o horário de atendimento?',
+    tema: 'Vendas · Películas e Acessórios',
+    q: 'Um cliente quer proteger a tela do celular novo, mas comenta que outras pessoas ficam olhando a tela dele ao lado no transporte ou trabalho. Qual é a indicação correta?',
     opts: [
-      '(22) 98183-7583 — atendimento de segunda a sexta, e sábados até 12h',
-      '(22) 98183-7583 — atendimento 24 horas inclusive domingos e feriados',
-      'O número pessoal do vendedor que fez a venda ou abriu a OS',
-      'Não existe SAC unificado, cada cliente procura o técnico diretamente'
+      'Vender qualquer película transparente comum sem explicar as diferenças',
+      'Indicar a película de Privacidade, explicar a diferença entre 3D, privacidade e hidrogel, e oferecer capa para proteção completa',
+      'Dizer que película não faz diferença para privacidade',
+      'Aplicar sem limpar a tela para atender mais rápido'
     ],
-    ok: 0,
-    why: 'O canal oficial de pós-venda e SAC da Vibe Eletronics é (22) 98183-7583, com atendimento de segunda a sexta e sábados até 12h.'
+    ok: 1,
+    why: 'Conhecer a diferença entre 3D, privacidade e hidrogel permite indicar a solução exata para a dor do cliente e ainda aproveitar a venda casada com capa.'
   },
 
   /* --- VENDAS E POSTURA NO BALCÃO (14–16) --- */
@@ -1683,15 +1691,20 @@ function renderSimulador() {
 }
 
 /* ==================== MODO 3: PROVA PRÁTICA ==================== */
-function responderQuiz(optIdx) {
+function selecionarOpcaoQuiz(optIdx) {
   if (quizAnswered) return;
-  quizAnswered = true;
   quizSelected = optIdx;
-  if (optIdx === QUIZ[quizIdx].ok) quizScore++;
   renderQuiz();
 }
 
-function avancarQuiz() {
+function confirmarOuAvancarQuiz() {
+  if (quizSelected === -1) return;
+  if (!quizAnswered) {
+    quizAnswered = true;
+    if (quizSelected === QUIZ[quizIdx].ok) quizScore++;
+    renderQuiz();
+    return;
+  }
   if (quizIdx < QUIZ.length - 1) {
     quizIdx++;
     quizAnswered = false;
@@ -1751,9 +1764,11 @@ function renderQuiz() {
     if (quizAnswered) {
       if (i === q.ok) cls = 'correct';
       else if (i === quizSelected) cls = 'wrong';
+    } else if (i === quizSelected) {
+      cls = 'selected';
     }
     return `
-      <button type="button" class="quiz-opt ${cls}" onclick="responderQuiz(${i})" ${quizAnswered ? 'disabled' : ''}>
+      <button type="button" class="quiz-opt ${cls}" onclick="selecionarOpcaoQuiz(${i})" ${quizAnswered ? 'disabled' : ''}>
         <span class="opt-letter">${letters[i]}</span>
         <span>${txt}</span>
       </button>
@@ -1766,6 +1781,10 @@ function renderQuiz() {
     </div>
   ` : '';
 
+  const labelBotao = !quizAnswered
+    ? 'Confirmar'
+    : (quizIdx < QUIZ.length - 1 ? 'Continuar' : 'Ver resultado');
+
   card.innerHTML = `
     <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px;">${q.tema}</div>
     <h2 style="font-size:21px;margin-bottom:14px;">${q.q}</h2>
@@ -1773,8 +1792,8 @@ function renderQuiz() {
     ${feedbackHtml}
     <div class="focus-footer">
       <span style="font-size:12.5px;color:var(--dim);" class="num">Acertos até agora: ${quizScore}/${quizIdx + (quizAnswered ? 1 : 0)}</span>
-      <button type="button" class="btn-primary" onclick="avancarQuiz()" ${quizAnswered ? '' : 'disabled'}>
-        <span>${quizIdx < QUIZ.length - 1 ? 'Continuar' : 'Ver resultado'}</span>
+      <button type="button" class="btn-primary" onclick="confirmarOuAvancarQuiz()" ${quizSelected === -1 ? 'disabled' : ''}>
+        <span>${labelBotao}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </button>
     </div>
