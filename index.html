@@ -1379,8 +1379,9 @@ const simState = {
   // Etapa 7: Venda consultiva + Garantia de produto
   vendaEscolha: '',
   garantiaProdEscolha: '',
-  // Etapa 8: Fechamento de caixa
-  caixaAcao: ''
+  // Etapa 8: Rotina real de caixa (Fechamento + Venda após fechamento)
+  caixaFechamento: '',
+  caixaExtra: ''
 };
 
 // Estado da Prova
@@ -1573,7 +1574,7 @@ function simEtapaConcluida(idx) {
   if (idx === 4) return Boolean(simState.envioTipo) && simState.envioWppEnviado;
   if (idx === 5) return simState.saidaPasso >= 4;
   if (idx === 6) return simState.vendaEscolha === 'pelicula' && simState.garantiaProdEscolha === 'completo';
-  if (idx === 7) return simState.caixaAcao === 'lancar';
+  if (idx === 7) return simState.caixaFechamento === 'correto' && simState.caixaExtra === 'extra';
   return false;
 }
 
@@ -1882,11 +1883,12 @@ function renderSimulador() {
         <div class="sim-body">
           <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;">A) Cliente acabou de aprovar a troca de tela frontal. O que oferecer?</div>
           <div class="sim-grid-2">
-            <button type="button" class="sim-check-btn ${simState.vendaEscolha==='nada'?'':' '}" style="${simState.vendaEscolha==='nada'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.vendaEscolha='nada'; renderSimulador()">
+            <button type="button" class="sim-check-btn" style="${simState.vendaEscolha==='nada'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.vendaEscolha='nada'; renderSimulador()">
+              <span class="sim-check-box">1</span>
               <span>Não oferecer nada para não parecer insistente</span>
             </button>
             <button type="button" class="sim-check-btn ${vOk?'checked':''}" onclick="simState.vendaEscolha='pelicula'; renderSimulador()">
-              <span class="sim-check-box">${vOk ? svgCheck() : 'A'}</span>
+              <span class="sim-check-box">${vOk ? svgCheck() : '2'}</span>
               <span>Oferecer película + capa explicando que trinca ou queda faz perder a garantia da tela</span>
             </button>
           </div>
@@ -1894,10 +1896,11 @@ function renderSimulador() {
           <div style="font-size:12.5px;font-weight:700;color:var(--text);margin:12px 0 6px;">B) Cliente volta com carregador comprado na loja apresentando defeito na garantia. Como proceder?</div>
           <div class="sim-grid-2">
             <button type="button" class="sim-check-btn" style="${simState.garantiaProdEscolha==='so_trocar'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.garantiaProdEscolha='so_trocar'; renderSimulador()">
+              <span class="sim-check-box">1</span>
               <span>Apenas entregar outro da prateleira sem lançar no Hiper</span>
             </button>
             <button type="button" class="sim-check-btn ${gOk?'checked':''}" onclick="simState.garantiaProdEscolha='completo'; renderSimulador()">
-              <span class="sim-check-box">${gOk ? svgCheck() : 'B'}</span>
+              <span class="sim-check-box">${gOk ? svgCheck() : '2'}</span>
               <span>Testar, mandar foto no grupo, lançar saída no Hiper e entregar o flyer da loja</span>
             </button>
           </div>
@@ -1910,46 +1913,54 @@ function renderSimulador() {
       </div>
     `;
   } else {
-    const batido = simState.caixaAcao === 'lancar';
-    const erroCaixa = simState.caixaAcao && !batido;
+    const fOk = simState.caixaFechamento === 'correto';
+    const eOk = simState.caixaExtra === 'extra';
+    const temErro = (simState.caixaFechamento && !fOk) || (simState.caixaExtra && !eOk);
     body = `
-      <h2>8. Conferência de Fechamento de Caixa (Hiper)</h2>
-      <p class="focus-intro">Fim do expediente! Ao conferir o caixa, apareceu uma diferença no dinheiro e um bilhete no balcão: <em>"Paguei R$ 50 de motoboy em dinheiro e esqueci de lançar."</em></p>
+      <h2>8. Rotina de Caixa: Fechamento e Venda Extra</h2>
+      <p class="focus-intro">Aplique as duas regras oficiais de fechamento de caixa da loja (Aula 11) para encerrar o simulador.</p>
       <div class="sim-frame">
-        <div class="sim-bar"><span>Fechamento de Caixa · Hiper</span><span class="sim-badge">simulação</span></div>
+        <div class="sim-bar"><span>Caixa · Fechamento e Passagem de Turno</span><span class="sim-badge">simulação</span></div>
         <div class="sim-body">
-          <table class="caixa-table num">
-            <thead>
-              <tr><th>Meio</th><th>Conferido na Loja</th><th>Sistema Hiper</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Fundo de abertura</td><td>R$ 200,00</td><td>R$ 200,00</td><td class="caixa-ok">OK</td></tr>
-              <tr><td>Dinheiro em gaveta</td><td>R$ 480,00</td><td>${batido ? 'R$ 480,00' : 'R$ 530,00'}</td><td class="${batido ? 'caixa-ok' : 'caixa-diff'}">${batido ? 'Batido' : '- R$ 50,00'}</td></tr>
-              <tr><td>Pix (comprovantes)</td><td>R$ 890,00</td><td>R$ 890,00</td><td class="caixa-ok">OK</td></tr>
-              <tr><td>Maquininhas</td><td>R$ 1.240,00</td><td>R$ 1.240,00</td><td class="caixa-ok">OK</td></tr>
-            </tbody>
-          </table>
-
+          <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;">A) Faltam 15 minutos para encerrar o seu turno. Qual é o procedimento correto de fechamento?</div>
           <div class="sim-check-list">
-            <button type="button" class="sim-check-btn" style="${simState.caixaAcao==='ignorar'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaAcao='ignorar'; renderSimulador()">
-              <span>Fechar o caixa com a diferença de R$ 50 e resolver amanhã</span>
+            <button type="button" class="sim-check-btn" style="${simState.caixaFechamento==='rapido'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaFechamento='rapido'; renderSimulador()">
+              <span class="sim-check-box">A</span>
+              <span>Fechar direto no sistema sem conferir dinheiro nem contar com o outro vendedor</span>
             </button>
-            <button type="button" class="sim-check-btn ${batido?'checked':''}" onclick="simState.caixaAcao='lancar'; renderSimulador()">
-              <span class="sim-check-box">${batido ? svgCheck() : 'B'}</span>
-              <span>Lançar a saída/sangria de R$ 50 do motoboy no Hiper e conferir o caixa 100% batido</span>
+            <button type="button" class="sim-check-btn ${fOk?'checked':''}" onclick="simState.caixaFechamento='correto'; renderSimulador()">
+              <span class="sim-check-box">${fOk ? svgCheck() : 'B'}</span>
+              <span>Conferir dinheiro e relatórios da máquina, contar com o outro vendedor, enviar foto do relatório para o David e fechar no sistema com detalhamento</span>
             </button>
-            <button type="button" class="sim-check-btn" style="${simState.caixaAcao==='pix'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaAcao='pix'; renderSimulador()">
-              <span>Mexer no valor do Pix para disfarçar a falta no dinheiro</span>
+            <button type="button" class="sim-check-btn" style="${simState.caixaFechamento==='esquecida'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaFechamento='esquecida'; renderSimulador()">
+              <span class="sim-check-box">C</span>
+              <span>Aproveitar o fechamento para lançar vendas esquecidas da manhã para o caixa bater</span>
+            </button>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:var(--text);margin:14px 0 6px;">B) Você já fechou o caixa do turno, mas entrou um cliente comprando um acessório. O que fazer?</div>
+          <div class="sim-check-list">
+            <button type="button" class="sim-check-btn" style="${simState.caixaExtra==='papel'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaExtra='papel'; renderSimulador()">
+              <span class="sim-check-box">A</span>
+              <span>Anotar em um papel para lançar só no dia seguinte</span>
+            </button>
+            <button type="button" class="sim-check-btn" style="${simState.caixaExtra==='suprimento'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.caixaExtra='suprimento'; renderSimulador()">
+              <span class="sim-check-box">B</span>
+              <span>Lançar um novo suprimento de caixa do zero antes de vender</span>
+            </button>
+            <button type="button" class="sim-check-btn ${eOk?'checked':''}" onclick="simState.caixaExtra='extra'; renderSimulador()">
+              <span class="sim-check-box">${eOk ? svgCheck() : 'C'}</span>
+              <span>Fazer a venda, fechar novamente (T3) a partir da conferência sem novo suprimento e enviar como "Fechamento de caixa T2 - Extra"</span>
             </button>
           </div>
         </div>
       </div>
-      <div class="causal-note ${batido ? '' : (erroCaixa ? 'err' : 'warn')}">
-        ${batido
-          ? '<strong>Caixa 100% batido!</strong> Todas as saídas e sangrias precisam estar lançadas no Hiper, e nunca se fecha caixa com divergência sem justificativa.'
-          : (erroCaixa
-            ? '<strong>Não faça isso!</strong> Nunca feche com quebra sem justificativa nem misture meios de pagamento. Lance a saída real de R$ 50 no Hiper.'
-            : 'Escolha a ação correta para zerar a divergência e liberar a Prova Prática.')}
+      <div class="causal-note ${etapaOk ? '' : (temErro ? 'err' : 'warn')}">
+        ${etapaOk
+          ? '<strong>Caixa dominado!</strong> Venda sempre lançada na hora, conferência feita junto com o colega, relatório enviado ao David e venda pós-fechamento encerrada como "Fechamento de caixa T2 - Extra" sem novo suprimento.'
+          : (temErro
+            ? '<strong>Revise a opção em vermelho:</strong> venda é sempre lançada na hora, fechamento exige conferência com o outro vendedor + foto ao David, e venda pós-fechamento fecha em T3 sem novo suprimento.'
+            : 'Selecione a conduta correta nos cenários A e B acima para liberar a Prova Prática.')}
       </div>
     `;
   }
