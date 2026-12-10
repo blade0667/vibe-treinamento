@@ -141,21 +141,158 @@ svg { display: block; flex-shrink: 0; }
 .top-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.seller-input {
-  width: 185px;
-  padding: 7px 11px;
+.seller-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.seller-select {
+  min-width: 195px;
+  max-width: 260px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.seller-select:focus { border-color: var(--mint); }
+.seller-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+.seller-add-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--mint-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+.seller-add-btn:hover { background: #6df5dc; }
+
+/* MODAL DE PERFIS DE VENDEDORES */
+.profile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(6, 4, 14, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.profile-backdrop.open { display: flex; }
+.profile-modal {
+  width: min(460px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 20px;
+}
+.profile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.profile-head h3 { font-size: 20px; }
+.profile-head p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.profile-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.profile-close:hover { color: var(--text); border-color: var(--border-strong); }
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 16px;
+}
+.profile-form label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 4px;
+}
+.profile-field {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+.profile-field:focus { border-color: var(--mint); }
+.profile-list-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profile-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
   border-radius: 8px;
   background: var(--bg);
   border: 1px solid var(--border);
-  font-size: 12.5px;
-  font-weight: 600;
-  outline: none;
-  transition: border-color 0.15s ease;
 }
-.seller-input:focus { border-color: var(--mint); }
-.seller-input::placeholder { color: var(--dim); }
+.profile-item.active {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+}
+.profile-meta strong { font-size: 13px; display: block; }
+.profile-meta span { font-size: 11.5px; color: var(--muted); }
+.profile-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-mini {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.btn-mini:hover { border-color: var(--mint); }
+.btn-mini.danger { color: #fecdd3; border-color: rgba(251, 113, 133, 0.45); background: var(--rose-soft); }
 
 /* BARRA DE STATUS / CONTEXTO */
 .status-strip {
@@ -876,7 +1013,8 @@ footer {
 }
 
 @media (max-width: 680px) {
-  .seller-input { width: 100%; }
+  .seller-bar { width: 100%; }
+  .seller-select { flex: 1; max-width: none; min-width: 0; }
   .top-right { width: 100%; }
   .mode-nav { width: 100%; justify-content: space-between; }
   .mode-btn { flex: 1; justify-content: center; padding: 8px 6px; font-size: 11.5px; }
@@ -919,7 +1057,12 @@ footer {
     </nav>
 
     <div class="top-right">
-      <input class="seller-input" id="inp-nome-vend" type="text" placeholder="Seu nome (ex: João Silva)" aria-label="Seu nome completo">
+      <div class="seller-bar">
+        <select class="seller-select num" id="sel-vendedor" aria-label="Selecionar vendedor"></select>
+        <button type="button" class="seller-add-btn" id="btn-add-vendedor" title="Novo vendedor ou gerenciar perfis" aria-label="Adicionar novo vendedor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -1067,6 +1210,44 @@ footer {
 <footer>
   Vibe Eletronics · Armação dos Búzios, RJ · SAC: (22) 98183-7583 · Portal interno de treinamento
 </footer>
+
+<div class="profile-backdrop" id="modal-perfis" aria-hidden="true" onclick="if(event.target===this) fecharModalPerfis()">
+  <div class="profile-modal">
+    <div class="profile-head">
+      <div>
+        <h3>Perfis de Vendedores</h3>
+        <p>Cada vendedor acompanha seu próprio progresso neste aparelho.</p>
+      </div>
+      <button type="button" class="profile-close" onclick="fecharModalPerfis()" aria-label="Fechar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <form class="profile-form" id="form-novo-vend" onsubmit="criarNovoVendedor(event)">
+      <div>
+        <label for="inp-novo-nome">Nome do vendedor</label>
+        <input class="profile-field" id="inp-novo-nome" type="text" placeholder="Ex: João Silva" required maxlength="50">
+      </div>
+      <div>
+        <label for="inp-nova-loja">Filial (opcional)</label>
+        <select class="profile-field" id="inp-nova-loja">
+          <option value="">Sem filial definida</option>
+          <option value="Noi">Noi</option>
+          <option value="Sky">Sky</option>
+          <option value="Princesa">Princesa</option>
+          <option value="Fox">Fox</option>
+          <option value="Manguinhos">Manguinhos</option>
+          <option value="Pedras">Pedras</option>
+          <option value="Cem Braças">Cem Braças</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Adicionar e selecionar vendedor</button>
+    </form>
+
+    <div class="profile-list-title" id="profile-list-title">Vendedores salvos neste aparelho</div>
+    <div class="profile-list" id="profile-list"></div>
+  </div>
+</div>
 
 <script>
 const AULAS = [
@@ -1343,11 +1524,91 @@ const KEY_DONE = 'vibeTreinamento_done_v1';
 const KEY_NAME = 'vibeTreinamento_name_v1';
 const KEY_SIM  = 'vibeTreinamento_sim_v2';
 const KEY_QUIZ = 'vibeTreinamento_quiz_v2';
+const KEY_PERFIS = 'vibeTreinamento_perfis_v1';
 const TOTAL_SIMS = 8;
 
-let doneSet = new Set(JSON.parse(localStorage.getItem(KEY_DONE) || '[]'));
-let simDoneSet = new Set(JSON.parse(localStorage.getItem(KEY_SIM) || '[]'));
-let quizBest = JSON.parse(localStorage.getItem(KEY_QUIZ) || 'null');
+function carregarStorePerfis() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY_PERFIS) || 'null');
+    if (raw && Array.isArray(raw.perfis)) return raw;
+  } catch {}
+  // Migração automática de dados legados (se houver)
+  const legDone = JSON.parse(localStorage.getItem(KEY_DONE) || '[]');
+  const legSim  = JSON.parse(localStorage.getItem(KEY_SIM) || '[]');
+  const legQuiz = JSON.parse(localStorage.getItem(KEY_QUIZ) || 'null');
+  const legNome = (localStorage.getItem(KEY_NAME) || '').trim();
+  if (legNome || legDone.length || legSim.length || legQuiz) {
+    const p = {
+      id: 'p_' + Date.now(),
+      nome: legNome || 'Vendedor 1',
+      loja: '',
+      done: legDone,
+      simDone: legSim,
+      quizBest: legQuiz,
+      createdAt: new Date().toISOString()
+    };
+    const store = { ativoId: p.id, perfis: [p] };
+    localStorage.setItem(KEY_PERFIS, JSON.stringify(store));
+    return store;
+  }
+  return { ativoId: null, perfis: [] };
+}
+
+let storePerfis = carregarStorePerfis();
+let doneSet = new Set();
+let simDoneSet = new Set();
+let quizBest = null;
+
+function getPerfilAtivo() {
+  if (!storePerfis.perfis.length) return null;
+  let p = storePerfis.perfis.find(x => x.id === storePerfis.ativoId);
+  if (!p) {
+    p = storePerfis.perfis[0];
+    storePerfis.ativoId = p.id;
+  }
+  return p;
+}
+
+function calcPctPerfil(p) {
+  const nVid = (p.done || []).length;
+  const nSim = (p.simDone || []).length;
+  const qOk  = p.quizBest ? 1 : 0;
+  return Math.round(((nVid + nSim + qOk) / (AULAS.length + TOTAL_SIMS + 1)) * 100);
+}
+
+function salvarStorePerfis() {
+  const p = getPerfilAtivo();
+  if (p) {
+    p.done = [...doneSet];
+    p.simDone = [...simDoneSet];
+    p.quizBest = quizBest;
+  }
+  localStorage.setItem(KEY_PERFIS, JSON.stringify(storePerfis));
+  renderSelectVendedores();
+}
+
+function garantirPerfilParaSalvar() {
+  if (!storePerfis.perfis.length) {
+    const p = {
+      id: 'p_' + Date.now(),
+      nome: 'Vendedor 1',
+      loja: '',
+      done: [],
+      simDone: [],
+      quizBest: null,
+      createdAt: new Date().toISOString()
+    };
+    storePerfis.perfis.push(p);
+    storePerfis.ativoId = p.id;
+  }
+}
+
+function carregarEstadoDoPerfilAtivo() {
+  const p = getPerfilAtivo();
+  doneSet = new Set(p ? (p.done || []) : []);
+  simDoneSet = new Set(p ? (p.simDone || []) : []);
+  quizBest = p ? (p.quizBest || null) : null;
+}
 
 let modeAtual = 'videos';
 let filtroAtual = 'todas';
@@ -1355,34 +1616,29 @@ let aulaAtualIdx = 0;
 
 // Estado do Simulador (8 etapas com trava de prática)
 let simStep = 0;
-const simState = {
-  // Etapa 1: Triagem + C-Power 6M
-  cpower: 'normal',
-  triagem: [false, false, false, false],
-  // Etapa 2: Estoque + Prazo
-  estoqueConsultado: false,
-  prazoDia: '',
-  prazoHora: '19:00',
-  prazoAviso: '',
-  // Etapa 3: Banho Químico (desafio iPhone 14 Pro + frontal)
-  banhoModelo: 'padrao',
-  banhoCombo: false,
-  // Etapa 4: Aguardando Autorização
-  authAvisou: false,
-  authDecisao: '',
-  // Etapa 5: Em envio para loja + Wpp
-  envioTipo: '',
-  envioWppEnviado: false,
-  // Etapa 6: Saída e entrega na ordem certa
-  saidaPasso: 0,
-  saidaDica: '',
-  // Etapa 7: Venda consultiva + Garantia de produto
-  vendaEscolha: '',
-  garantiaProdEscolha: '',
-  // Etapa 8: Rotina real de caixa (Fechamento + Venda após fechamento)
-  caixaFechamento: '',
-  caixaExtra: ''
-};
+function criarSimStateLimpo() {
+  return {
+    cpower: 'normal',
+    triagem: [false, false, false, false],
+    estoqueConsultado: false,
+    prazoDia: '',
+    prazoHora: '19:00',
+    prazoAviso: '',
+    banhoModelo: 'padrao',
+    banhoCombo: false,
+    authAvisou: false,
+    authDecisao: '',
+    envioTipo: '',
+    envioWppEnviado: false,
+    saidaPasso: 0,
+    saidaDica: '',
+    vendaEscolha: '',
+    garantiaProdEscolha: '',
+    caixaFechamento: '',
+    caixaExtra: ''
+  };
+}
+let simState = criarSimStateLimpo();
 
 // Estado da Prova
 let quizIdx = 0;
@@ -1391,9 +1647,144 @@ let quizAnswered = false;
 let quizSelected = -1;
 let quizFinished = false;
 
-const inpNome = document.getElementById('inp-nome-vend');
-inpNome.value = localStorage.getItem(KEY_NAME) || '';
-inpNome.addEventListener('input', () => localStorage.setItem(KEY_NAME, inpNome.value.trim()));
+const selVendedor = document.getElementById('sel-vendedor');
+selVendedor.addEventListener('change', () => {
+  if (selVendedor.value === '__novo__') {
+    renderSelectVendedores();
+    abrirModalPerfis();
+    return;
+  }
+  selecionarPerfil(selVendedor.value);
+});
+document.getElementById('btn-add-vendedor').addEventListener('click', abrirModalPerfis);
+
+function renderSelectVendedores() {
+  if (!storePerfis.perfis.length) {
+    selVendedor.innerHTML = '<option value="__novo__">+ Selecionar / Novo vendedor</option>';
+    return;
+  }
+  const ativo = getPerfilAtivo();
+  selVendedor.innerHTML = storePerfis.perfis.map(p => {
+    const pct = calcPctPerfil(p);
+    const lojaTxt = p.loja ? ` (${p.loja})` : '';
+    const sel = ativo && p.id === ativo.id ? 'selected' : '';
+    return `<option value="${p.id}" ${sel}>${p.nome}${lojaTxt} · ${pct}%</option>`;
+  }).join('') + '<option value="__novo__">+ Adicionar novo vendedor...</option>';
+}
+
+function selecionarPerfil(id) {
+  if (!storePerfis.perfis.some(p => p.id === id)) return;
+  storePerfis.ativoId = id;
+  localStorage.setItem(KEY_PERFIS, JSON.stringify(storePerfis));
+  carregarEstadoDoPerfilAtivo();
+  // Reseta estado temporário do simulador/prova ao trocar de vendedor
+  simStep = 0;
+  simState = criarSimStateLimpo();
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  quizSelected = -1;
+  quizFinished = false;
+
+  const prox = AULAS.findIndex(a => !doneSet.has(a.id));
+  aulaAtualIdx = prox === -1 ? 0 : prox;
+  renderSelectVendedores();
+  atualizarMetricas();
+  selecionarAula(aulaAtualIdx, false);
+  if (modeAtual === 'simulador') renderSimulador();
+  if (modeAtual === 'prova') renderQuiz();
+  renderListaPerfisModal();
+}
+
+function abrirModalPerfis() {
+  renderListaPerfisModal();
+  const modal = document.getElementById('modal-perfis');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  setTimeout(() => document.getElementById('inp-novo-nome').focus(), 40);
+}
+
+function fecharModalPerfis() {
+  const modal = document.getElementById('modal-perfis');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function renderListaPerfisModal() {
+  const list = document.getElementById('profile-list');
+  const title = document.getElementById('profile-list-title');
+  if (!storePerfis.perfis.length) {
+    title.textContent = 'Nenhum vendedor cadastrado ainda';
+    list.innerHTML = '<div style="font-size:12.5px;color:var(--dim);padding:6px 2px;">Cadastre seu nome acima para salvar seu progresso separado dos outros vendedores.</div>';
+    return;
+  }
+  const ativo = getPerfilAtivo();
+  title.textContent = `Vendedores salvos neste aparelho (${storePerfis.perfis.length})`;
+  list.innerHTML = storePerfis.perfis.map(p => {
+    const isAtivo = ativo && p.id === ativo.id;
+    const nVid = (p.done || []).length;
+    const nSim = (p.simDone || []).length;
+    const nQuiz = p.quizBest ? `${p.quizBest.score}/${QUIZ.length}` : '—';
+    const pct = calcPctPerfil(p);
+    return `
+      <div class="profile-item ${isAtivo ? 'active' : ''}">
+        <div class="profile-meta">
+          <strong>${p.nome}${p.loja ? ' · ' + p.loja : ''}</strong>
+          <span class="num">${pct}% · ${nVid}/15 vídeos · ${nSim}/${TOTAL_SIMS} práticas · Prova ${nQuiz}</span>
+        </div>
+        <div class="profile-actions">
+          ${isAtivo ? '<span class="btn-mini" style="border-color:var(--mint);color:var(--mint);">Ativo</span>' : `<button type="button" class="btn-mini" onclick="selecionarPerfil('${p.id}'); fecharModalPerfis()">Usar</button>`}
+          <button type="button" class="btn-mini danger" onclick="excluirPerfil('${p.id}')">Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function criarNovoVendedor(e) {
+  e.preventDefault();
+  const inp = document.getElementById('inp-novo-nome');
+  const selLoja = document.getElementById('inp-nova-loja');
+  const nome = inp.value.trim();
+  if (!nome) return;
+  const p = {
+    id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    nome,
+    loja: selLoja.value || '',
+    done: [],
+    simDone: [],
+    quizBest: null,
+    createdAt: new Date().toISOString()
+  };
+  storePerfis.perfis.push(p);
+  inp.value = '';
+  selLoja.value = '';
+  selecionarPerfil(p.id);
+  fecharModalPerfis();
+}
+
+function excluirPerfil(id) {
+  const alvo = storePerfis.perfis.find(p => p.id === id);
+  if (!alvo) return;
+  if (!confirm(`Remover o perfil "${alvo.nome}" e o progresso dele neste aparelho?`)) return;
+  storePerfis.perfis = storePerfis.perfis.filter(p => p.id !== id);
+  if (storePerfis.ativoId === id) {
+    storePerfis.ativoId = storePerfis.perfis.length ? storePerfis.perfis[0].id : null;
+  }
+  localStorage.setItem(KEY_PERFIS, JSON.stringify(storePerfis));
+  carregarEstadoDoPerfilAtivo();
+  simStep = 0;
+  simState = criarSimStateLimpo();
+  quizIdx = 0; quizScore = 0; quizAnswered = false; quizSelected = -1; quizFinished = false;
+  const prox = AULAS.findIndex(a => !doneSet.has(a.id));
+  aulaAtualIdx = prox === -1 ? 0 : prox;
+  renderSelectVendedores();
+  atualizarMetricas();
+  selecionarAula(aulaAtualIdx, false);
+  if (modeAtual === 'simulador') renderSimulador();
+  if (modeAtual === 'prova') renderQuiz();
+  renderListaPerfisModal();
+}
 
 function svgCheck() {
   return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -1524,7 +1915,8 @@ function renderListaAulas() {
 }
 
 function salvarVideos() {
-  localStorage.setItem(KEY_DONE, JSON.stringify([...doneSet]));
+  garantirPerfilParaSalvar();
+  salvarStorePerfis();
   atualizarMetricas();
   selecionarAula(aulaAtualIdx, false);
 }
@@ -1560,8 +1952,9 @@ document.getElementById('filtros-trilha').addEventListener('click', (e) => {
 /* ==================== MODO 2: SIMULADOR INTERATIVO (8 ETAPAS) ==================== */
 function marcarSim(idx) {
   if (!simDoneSet.has(idx)) {
+    garantirPerfilParaSalvar();
     simDoneSet.add(idx);
-    localStorage.setItem(KEY_SIM, JSON.stringify([...simDoneSet]));
+    salvarStorePerfis();
     atualizarMetricas();
   }
 }
@@ -1999,8 +2392,9 @@ function confirmarOuAvancarQuiz() {
   } else {
     quizFinished = true;
     if (!quizBest || quizScore >= quizBest.score) {
+      garantirPerfilParaSalvar();
       quizBest = { score: quizScore, total: QUIZ.length, at: new Date().toISOString() };
-      localStorage.setItem(KEY_QUIZ, JSON.stringify(quizBest));
+      salvarStorePerfis();
     }
     atualizarMetricas();
     renderQuiz();
@@ -2088,7 +2482,8 @@ function renderQuiz() {
 
 /* ==================== WHATSAPP RAFAEL ==================== */
 function enviarWhatsAppGerencia() {
-  const nome = (inpNome.value || '').trim() || 'Vendedor(a)';
+  const p = getPerfilAtivo();
+  const nome = p ? (p.loja ? `${p.nome} (Filial ${p.loja})` : p.nome) : 'Vendedor(a)';
   const nVid = doneSet.size;
   const nSim = simDoneSet.size;
   const notaTxt = quizBest ? `${quizBest.score}/${QUIZ.length}` : 'ainda não realizada';
@@ -2097,11 +2492,14 @@ function enviarWhatsAppGerencia() {
 }
 document.getElementById('btn-wpp-gerencia').addEventListener('click', enviarWhatsAppGerencia);
 
-// Inicialização: abre na primeira aula pendente (ou Aula 01 se todas feitas)
+// Inicialização: carrega perfil ativo e abre na primeira aula pendente
+carregarEstadoDoPerfilAtivo();
+renderSelectVendedores();
 const primeiraPendente = AULAS.findIndex(a => !doneSet.has(a.id));
 aulaAtualIdx = primeiraPendente === -1 ? 0 : primeiraPendente;
 atualizarMetricas();
 selecionarAula(aulaAtualIdx, false);
+if (!storePerfis.perfis.length) abrirModalPerfis();
 </script>
 </body>
 </html>
