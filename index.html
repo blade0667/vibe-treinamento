@@ -1042,17 +1042,17 @@ footer {
       <button type="button" class="mode-btn active" data-mode="videos" onclick="setMode('videos')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         <span>Aulas</span>
-        <span class="mode-count num" id="nav-cnt-vid">0/15</span>
+        <span class="mode-count num" id="nav-cnt-vid">0/19</span>
       </button>
       <button type="button" class="mode-btn" data-mode="simulador" onclick="setMode('simulador')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
         <span>Simulador</span>
-        <span class="mode-count num" id="nav-cnt-sim">0/8</span>
+        <span class="mode-count num" id="nav-cnt-sim">0/9</span>
       </button>
       <button type="button" class="mode-btn" data-mode="prova" onclick="setMode('prova')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Prova</span>
-        <span class="mode-count num" id="nav-cnt-quiz">0/20</span>
+        <span class="mode-count num" id="nav-cnt-quiz">0/23</span>
       </button>
     </nav>
 
@@ -1070,16 +1070,16 @@ footer {
 <main class="wrap" id="topo">
   <section class="status-strip">
     <div class="status-left">
-      <h1 id="page-heading">Treinamento Vibe Loja — 15 aulas práticas</h1>
-      <p id="page-lead">Assista aos vídeos verticais na ordem, pratique os fluxos novos no Simulador e feche com a Prova de Balcão.</p>
+      <h1 id="page-heading">Treinamento Vibe Loja — 19 aulas práticas</h1>
+      <p id="page-lead">Assista aos vídeos verticais na ordem, pratique os fluxos no Simulador e feche com a Prova de Balcão.</p>
     </div>
     <div class="status-metrics">
       <div class="metric-box">
-        <span class="metric-val num" id="m-videos">0/15</span>
+        <span class="metric-val num" id="m-videos">0/19</span>
         <span class="metric-lbl">Vídeos</span>
       </div>
       <div class="metric-box">
-        <span class="metric-val num" id="m-sims">0/8</span>
+        <span class="metric-val num" id="m-sims">0/9</span>
         <span class="metric-lbl">Práticas</span>
       </div>
       <div class="metric-box">
@@ -1136,9 +1136,10 @@ footer {
       <div class="curriculum-col">
         <div class="filter-bar">
           <div class="filter-tabs" id="filtros-trilha">
-            <button type="button" class="ftab active" data-f="todas">Todas (15)</button>
+            <button type="button" class="ftab active" data-f="todas">Todas (19)</button>
             <button type="button" class="ftab" data-f="app">App Vibe Loja (7)</button>
             <button type="button" class="ftab" data-f="operacao">Operação e Vendas (8)</button>
+            <button type="button" class="ftab" data-f="peliculas">Películas (4)</button>
             <button type="button" class="ftab" data-f="pendentes">Faltam assistir</button>
           </div>
           <button type="button" class="btn-secondary" onclick="setMode('simulador')">
@@ -1161,6 +1162,14 @@ footer {
             <span>Rotina diária da loja</span>
           </div>
           <div class="lesson-list" id="list-op"></div>
+        </div>
+
+        <div id="trilha-pel" class="track-block">
+          <div class="track-head">
+            <h2>Trilha 3 · Especialista em Películas</h2>
+            <span>Vidro 5D (R$ 30) · Hidrogel (R$ 50) · Biometria e Máquina de Corte</span>
+          </div>
+          <div class="lesson-list" id="list-pel"></div>
         </div>
       </div>
     </div>
@@ -1265,7 +1274,11 @@ const AULAS = [
   { id: '12', trilha: 'op', file: '12-Garantia-de-produtos.mp4', titulo: 'Garantia de produtos', sub: 'Regras de troca, foto no grupo e SAC', pontos: ['Toda garantia de produto é registrada com foto no grupo e saída lançada no Hiper.', 'Entregue o flyer com o contato da loja. SAC: (22) 98183-7583 (seg–sex, sáb até 12h).'] },
   { id: '13', trilha: 'op', file: '13-Carregadores-e-energia.mp4', titulo: 'Carregadores e energia', sub: 'Potência, compatibilidade e como indicar', pontos: ['Identifique o padrão do aparelho (USB-C, Lightning, Turbo/PD) antes de indicar.', 'Explique a diferença entre carregadores econômicos e originais/turbo certificados.'] },
   { id: '14', trilha: 'op', file: '14-Peliculas-e-acessorios.mp4', titulo: 'Películas e acessórios', sub: 'Tipos de película, aplicação e venda casada', pontos: ['Conheça a diferença entre 3D, privacidade e hidrogel para indicar o melhor para cada cliente.', 'Sempre ofereça película e capa junto com trocas de tela ou celulares novos.'] },
-  { id: '15', trilha: 'op', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] }
+  { id: '15', trilha: 'op', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] },
+  { id: '16', trilha: 'pel', file: '16-Tipos-de-pelicula-e-precos.mp4', titulo: 'Películas: Vidro 5D e Hidrogel', sub: 'Preços (R$ 30 / R$ 50), 4 tipos de hidrogel, vantagens e desvantagens', novo: true, pontos: ['Vidro 5D: R$ 30 (Transparente ou Privacidade) — toque rígido de vidro e impacto direto; não adere bem em tela curva e pode atrapalhar biometria sônica.', 'Hidrogel (Máquina de Corte): R$ 50 em qualquer versão — Transparente, Fosca, Privacidade Transparente e Privacidade Fosca.', 'Hidrogel encaixa perfeitamente em telas curvas e auto-regenera micro-riscos; versões foscas/privacidade reduzem levemente o brilho.'] },
+  { id: '17', trilha: 'pel', file: '17-Biometria-otico-e-sonico.mp4', titulo: 'Biometria na tela: Ótico vs Sônico', sub: 'Qual película funciona em cada sensor sem perder a digital', novo: true, pontos: ['Sensor Ultrassônico/Sônico (ex.: Samsung Linha S): película de Vidro 5D afeta/bloqueia a digital — indique Hidrogel Transparente (R$ 50).', 'Sensor Ótico (linha A, Motorola, Xiaomi, etc.): película Privacidade ou Fosca (mesmo hidrogel) interfere na luz do sensor.', 'Regra de ouro: sempre avise o cliente ANTES de aplicar se houver interferência na biometria.'] },
+  { id: '18', trilha: 'pel', file: '18-Aplicacao-de-Vidro-5D.mp4', titulo: 'Aplicação de Vidro 5D (Passo a passo)', sub: 'Limpeza em 3 tempos, alinhamento, bolhas e resgate de poeira', novo: true, pontos: ['Limpeza em 3 tempos: lenço úmido → microfibra seca → adesivo tira-poeira conferindo contra a luz.', 'Segure pelas bordas sem tocar na cola e alinhe pelo alto-falante, câmera frontal e laterais.', 'Se entrar um cisco, levante de leve pela ponta sem dobrar o vidro e pesque com o adesivo.'] },
+  { id: '19', trilha: 'pel', file: '19-Maquina-de-corte-e-Hidrogel.mp4', titulo: 'Máquina de Corte e Hidrogel', sub: 'Orientação da folha, telas retas e telas curvas', novo: true, pontos: ['Na máquina Mechanic E360 Max: folha de Celular/Smartwatch entra DEITADA (horizontal); folha de Tablet (200×300 mm) entra EM PÉ (vertical).', 'Tela reta: alinhe, levante metade 1 e espatule firme sem parar no meio; repita na metade 2 e retire o filme superior.', 'Tela curva: espatule o centro plano primeiro, molde as bordas curvas do centro para fora, firme com o pano e avise que micro-bolhas somem em 24–48h.'] }
 ];
 
 const QUIZ = [
@@ -1517,6 +1530,44 @@ const QUIZ = [
     ],
     ok: 1,
     why: 'Um fechamento seguro confere 100% dos meios de pagamento (dinheiro, Pix e maquininhas) contra o sistema Hiper, registrando e justificando imediatamente qualquer diferença.'
+  },
+
+  /* --- ESPECIALISTA EM PELÍCULAS E BIOMETRIA (21–23) --- */
+  {
+    tema: 'Películas · Preços e Tipos',
+    q: 'Qual é o preço oficial de balcão para Película de Vidro 5D e para Película de Hidrogel (máquina de corte)?',
+    opts: [
+      'Vidro 5D R$ 20 e Hidrogel R$ 40',
+      'Vidro 5D R$ 30 (Transparente ou Privacidade) e Hidrogel R$ 50 (Transparente, Fosca, Privacidade Transparente ou Privacidade Fosca)',
+      'Ambas custam R$ 35 em qualquer versão',
+      'Vidro 5D R$ 50 e Hidrogel R$ 30'
+    ],
+    ok: 1,
+    why: 'A tabela oficial no balcão é R$ 30 para Vidro 5D (Transparente ou Privacidade) e R$ 50 para Hidrogel cortada na máquina em qualquer uma das 4 versões.'
+  },
+  {
+    tema: 'Películas · Biometria na Tela',
+    q: 'Um cliente com Samsung Linha S (sensor ultrassônico) quer colocar Vidro 5D, e outro cliente com Android de sensor ótico na tela quer Privacidade Fosca. O que você deve orientar?',
+    opts: [
+      'Aplicar as duas sem comentar nada porque toda película funciona igual na biometria',
+      'Explicar antes de aplicar: no sensor ultrassônico (Linha S), Vidro 5D afeta a leitura (indicar Hidrogel Transparente R$ 50); no sensor ótico, Privacidade ou Fosca também interferem na digital',
+      'Dizer que apenas iPhone tem problema com película na biometria',
+      'Instalar Vidro 5D nos dois porque é mais barato'
+    ],
+    ok: 1,
+    why: 'Sensor ultrassônico usa ondas sonoras (Vidro 5D atrapalha) e sensor ótico usa luz sob a tela (Privacidade/Fosca atrapalham). Sempre avise o cliente ANTES de aplicar.'
+  },
+  {
+    tema: 'Películas · Máquina de Corte e Curvas',
+    q: 'Como deve ser inserida a folha na máquina de corte Mechanic E360 Max e qual o cuidado principal ao aplicar Hidrogel em tela curva?',
+    opts: [
+      'Folha sempre em pé para qualquer aparelho, e puxar as bordas primeiro antes do centro',
+      'Celular/Smartwatch com a folha DEITADA (horizontal) e Tablet EM PÉ (vertical); na tela curva, espatular o centro primeiro, moldar as bordas com calma e avisar que micro-bolhas somem em 24–48h',
+      'Não faz diferença a posição da folha na máquina, e micro-bolhas precisam ser furadas com agulha',
+      'Aplicar Vidro 5D em tela curva porque adere melhor nas bordas'
+    ],
+    ok: 1,
+    why: 'A orientação correta na máquina evita perda de folha (deitada para celular/smartwatch, em pé para tablet), e moldar primeiro o centro e depois as curvas garante acabamento limpo.'
   }
 ];
 
@@ -1525,7 +1576,7 @@ const KEY_NAME = 'vibeTreinamento_name_v1';
 const KEY_SIM  = 'vibeTreinamento_sim_v2';
 const KEY_QUIZ = 'vibeTreinamento_quiz_v2';
 const KEY_PERFIS = 'vibeTreinamento_perfis_v1';
-const TOTAL_SIMS = 8;
+const TOTAL_SIMS = 9;
 
 function carregarStorePerfis() {
   try {
@@ -1635,7 +1686,10 @@ function criarSimStateLimpo() {
     vendaEscolha: '',
     garantiaProdEscolha: '',
     caixaFechamento: '',
-    caixaExtra: ''
+    caixaExtra: '',
+    pelSonico: '',
+    pelOtico: '',
+    pelCurva: ''
   };
 }
 let simState = criarSimStateLimpo();
@@ -1730,7 +1784,7 @@ function renderListaPerfisModal() {
       <div class="profile-item ${isAtivo ? 'active' : ''}">
         <div class="profile-meta">
           <strong>${p.nome}${p.loja ? ' · ' + p.loja : ''}</strong>
-          <span class="num">${pct}% · ${nVid}/15 vídeos · ${nSim}/${TOTAL_SIMS} práticas · Prova ${nQuiz}</span>
+          <span class="num">${pct}% · ${nVid}/${AULAS.length} vídeos · ${nSim}/${TOTAL_SIMS} práticas · Prova ${nQuiz}</span>
         </div>
         <div class="profile-actions">
           ${isAtivo ? '<span class="btn-mini" style="border-color:var(--mint);color:var(--mint);">Ativo</span>' : `<button type="button" class="btn-mini" onclick="selecionarPerfil('${p.id}'); fecharModalPerfis()">Usar</button>`}
@@ -1802,17 +1856,17 @@ function setMode(mode) {
   const h = document.getElementById('page-heading');
   const l = document.getElementById('page-lead');
   if (mode === 'videos') {
-    h.textContent = 'Treinamento Vibe Loja — 15 aulas práticas';
-    l.textContent = 'Assista aos vídeos verticais na ordem, pratique os fluxos novos no Simulador e feche com a Prova de Balcão.';
+    h.textContent = `Treinamento Vibe Loja — ${AULAS.length} aulas práticas`;
+    l.textContent = 'Assista aos vídeos verticais na ordem, pratique os fluxos no Simulador e feche com a Prova de Balcão.';
   } else if (mode === 'simulador') {
     document.getElementById('player-video').pause();
-    h.textContent = 'Simulador de Balcão — 8 práticas guiadas';
-    l.textContent = 'Complete cada ação real do balcão para destravar a próxima etapa: triagem, estoque, banho químico, autorização, envio, entrega, vendas e caixa.';
+    h.textContent = `Simulador de Balcão — ${TOTAL_SIMS} práticas guiadas`;
+    l.textContent = 'Complete cada ação real do balcão para destravar a próxima etapa: triagem, estoque, banho químico, autorização, envio, entrega, vendas, caixa e películas.';
     renderSimulador();
   } else {
     document.getElementById('player-video').pause();
-    h.textContent = 'Prova Prática de Balcão — 20 cenários reais';
-    l.textContent = 'Manutenção (entrada, diagnóstico e saída), garantias, vendas, postura, limpeza e caixa.';
+    h.textContent = `Prova Prática de Balcão — ${QUIZ.length} cenários reais`;
+    l.textContent = 'Manutenção (entrada, diagnóstico e saída), garantias, vendas, postura, limpeza, caixa e películas/biometria.';
     renderQuiz();
   }
 }
@@ -1822,24 +1876,25 @@ function atualizarMetricas() {
   const nSim = simDoneSet.size;
   const qOk = quizBest ? quizBest.score : 0;
   const totalQ = QUIZ.length;
+  const totalA = AULAS.length;
   const feitas = nVid + nSim + (quizBest ? 1 : 0);
-  const pct = Math.round((feitas / (AULAS.length + TOTAL_SIMS + 1)) * 100);
+  const pct = Math.round((feitas / (totalA + TOTAL_SIMS + 1)) * 100);
 
-  document.getElementById('nav-cnt-vid').textContent = `${nVid}/15`;
+  document.getElementById('nav-cnt-vid').textContent = `${nVid}/${totalA}`;
   document.getElementById('nav-cnt-sim').textContent = `${nSim}/${TOTAL_SIMS}`;
   document.getElementById('nav-cnt-quiz').textContent = quizBest ? `${qOk}/${totalQ}` : `0/${totalQ}`;
 
-  document.getElementById('m-videos').textContent = `${nVid}/15`;
+  document.getElementById('m-videos').textContent = `${nVid}/${totalA}`;
   document.getElementById('m-sims').textContent = `${nSim}/${TOTAL_SIMS}`;
   document.getElementById('m-quiz').textContent = quizBest ? `${qOk}/${totalQ}` : '—';
   document.getElementById('m-pct').textContent = `${pct}%`;
   document.getElementById('m-fill').style.width = `${pct}%`;
 
   const msg = document.getElementById('report-msg');
-  if (nVid === 15 && nSim === TOTAL_SIMS && quizBest && quizBest.score >= 15) {
-    msg.textContent = `Treinamento completo (${nVid}/15 vídeos, ${nSim}/${TOTAL_SIMS} práticas, nota ${quizBest.score}/${totalQ} na prova). Envie sua confirmação para o Rafael (22) 98168-0038.`;
+  if (nVid === totalA && nSim === TOTAL_SIMS && quizBest && quizBest.score >= 18) {
+    msg.textContent = `Treinamento completo (${nVid}/${totalA} vídeos, ${nSim}/${TOTAL_SIMS} práticas, nota ${quizBest.score}/${totalQ} na prova). Envie sua confirmação para o Rafael (22) 98168-0038.`;
   } else {
-    msg.textContent = `Progresso atual: ${nVid}/15 aulas, ${nSim}/${TOTAL_SIMS} práticas e ${quizBest ? quizBest.score + '/' + totalQ + ' na prova' : 'prova pendente'}. Ao finalizar, envie para o Rafael (22) 98168-0038.`;
+    msg.textContent = `Progresso atual: ${nVid}/${totalA} aulas, ${nSim}/${TOTAL_SIMS} práticas e ${quizBest ? quizBest.score + '/' + totalQ + ' na prova' : 'prova pendente'}. Ao finalizar, envie para o Rafael (22) 98168-0038.`;
   }
 }
 
@@ -1852,7 +1907,7 @@ function selecionarAula(idx, autoPlay) {
   const a = AULAS[idx];
   const isDone = doneSet.has(a.id);
 
-  document.getElementById('st-num').textContent = `AULA ${a.id} DE 15`;
+  document.getElementById('st-num').textContent = `AULA ${a.id} DE ${AULAS.length}`;
   document.getElementById('st-badge').innerHTML = a.novo ? '<span class="tag-upd">Atualizado</span>' : '';
   document.getElementById('st-titulo').textContent = a.titulo;
   document.getElementById('st-sub').textContent = a.sub;
@@ -1903,15 +1958,19 @@ function renderListaAulas() {
     if (filtroAtual === 'pendentes') return !doneSet.has(a.id);
     if (filtroAtual === 'app') return a.trilha === 'app';
     if (filtroAtual === 'operacao') return a.trilha === 'op';
+    if (filtroAtual === 'peliculas') return a.trilha === 'pel';
     return true;
   };
   const lApp = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'app' && filtra(a));
   const lOp  = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'op' && filtra(a));
+  const lPel = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'pel' && filtra(a));
 
   document.getElementById('trilha-app').style.display = lApp.length ? '' : 'none';
   document.getElementById('trilha-op').style.display = lOp.length ? '' : 'none';
+  document.getElementById('trilha-pel').style.display = lPel.length ? '' : 'none';
   document.getElementById('list-app').innerHTML = lApp.map(({ a, i }) => rowHtml(a, i)).join('');
   document.getElementById('list-op').innerHTML  = lOp.map(({ a, i }) => rowHtml(a, i)).join('');
+  document.getElementById('list-pel').innerHTML = lPel.map(({ a, i }) => rowHtml(a, i)).join('');
 }
 
 function salvarVideos() {
@@ -1968,6 +2027,7 @@ function simEtapaConcluida(idx) {
   if (idx === 5) return simState.saidaPasso >= 4;
   if (idx === 6) return simState.vendaEscolha === 'pelicula' && simState.garantiaProdEscolha === 'completo';
   if (idx === 7) return simState.caixaFechamento === 'correto' && simState.caixaExtra === 'extra';
+  if (idx === 8) return simState.pelSonico === 'hidrogel' && simState.pelOtico === 'avisar' && simState.pelCurva === 'centro';
   return false;
 }
 
@@ -2305,13 +2365,13 @@ function renderSimulador() {
           : 'Selecione a conduta correta nos cenários A e B acima para concluir esta etapa.'}
       </div>
     `;
-  } else {
+  } else if (simStep === 7) {
     const fOk = simState.caixaFechamento === 'correto';
     const eOk = simState.caixaExtra === 'extra';
     const temErro = (simState.caixaFechamento && !fOk) || (simState.caixaExtra && !eOk);
     body = `
       <h2>8. Rotina de Caixa: Fechamento e Venda Extra</h2>
-      <p class="focus-intro">Aplique as duas regras oficiais de fechamento de caixa da loja (Aula 11) para encerrar o simulador.</p>
+      <p class="focus-intro">Aplique as duas regras oficiais de fechamento de caixa da loja (Aula 11) para avançar.</p>
       <div class="sim-frame">
         <div class="sim-bar"><span>Caixa · Fechamento e Passagem de Turno</span><span class="sim-badge">simulação</span></div>
         <div class="sim-body">
@@ -2353,7 +2413,63 @@ function renderSimulador() {
           ? '<strong>Caixa dominado!</strong> Venda sempre lançada na hora, conferência feita junto com o colega, relatório enviado ao David e venda pós-fechamento encerrada como "Fechamento de caixa T2 - Extra" sem novo suprimento.'
           : (temErro
             ? '<strong>Revise a opção em vermelho:</strong> venda é sempre lançada na hora, fechamento exige conferência com o outro vendedor + foto ao David, e venda pós-fechamento fecha em T3 sem novo suprimento.'
-            : 'Selecione a conduta correta nos cenários A e B acima para liberar a Prova Prática.')}
+            : 'Selecione a conduta correta nos cenários A e B acima para avançar.')}
+      </div>
+    `;
+  } else {
+    const sOk = simState.pelSonico === 'hidrogel';
+    const oOk = simState.pelOtico === 'avisar';
+    const cOk = simState.pelCurva === 'centro';
+    const temErro = (simState.pelSonico && !sOk) || (simState.pelOtico && !oOk) || (simState.pelCurva && !cOk);
+    body = `
+      <h2>9. Películas, Preços e Biometria (Ótico vs Sônico)</h2>
+      <p class="focus-intro">Lembre da tabela oficial (<strong>Vidro 5D R$ 30</strong> · <strong>Hidrogel R$ 50</strong>) e resolva os 3 atendimentos de balcão abaixo.</p>
+      <div class="sim-frame">
+        <div class="sim-bar"><span>Especialista em Películas · Biometria e Aplicação</span><span class="sim-badge">simulação</span></div>
+        <div class="sim-body">
+          <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;">A) Cliente com Samsung Galaxy S24 (sensor ultrassônico/sônico) quer manter a digital rápida. Qual película indicar?</div>
+          <div class="sim-grid-2">
+            <button type="button" class="sim-check-btn" style="${simState.pelSonico==='vidro'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.pelSonico='vidro'; renderSimulador()">
+              <span class="sim-check-box">1</span>
+              <span>Vidro 5D (R$ 30), funciona igual no sensor sônico</span>
+            </button>
+            <button type="button" class="sim-check-btn ${sOk?'checked':''}" onclick="simState.pelSonico='hidrogel'; renderSimulador()">
+              <span class="sim-check-box">${sOk ? svgCheck() : '2'}</span>
+              <span>Hidrogel Transparente (R$ 50), pois Vidro 5D atrapalha o sensor ultrassônico</span>
+            </button>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:var(--text);margin:12px 0 6px;">B) Cliente com Galaxy A54 (sensor ótico na tela) pede película Privacidade Fosca. O que fazer antes de aplicar?</div>
+          <div class="sim-grid-2">
+            <button type="button" class="sim-check-btn" style="${simState.pelOtico==='aplicar'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.pelOtico='aplicar'; renderSimulador()">
+              <span class="sim-check-box">1</span>
+              <span>Aplicar direto sem avisar, porque hidrogel nunca afeta digital</span>
+            </button>
+            <button type="button" class="sim-check-btn ${oOk?'checked':''}" onclick="simState.pelOtico='avisar'; renderSimulador()">
+              <span class="sim-check-box">${oOk ? svgCheck() : '2'}</span>
+              <span>Avisar ANTES que Privacidade ou Fosca interferem no sensor ótico (e oferecer Transparente se quiser a digital)</span>
+            </button>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:var(--text);margin:12px 0 6px;">C) Aplicação de Hidrogel (R$ 50) em aparelho com tela curva: qual é a técnica correta?</div>
+          <div class="sim-grid-2">
+            <button type="button" class="sim-check-btn" style="${simState.pelCurva==='bordas'?'border-color:var(--rose);background:var(--rose-soft);':''}" onclick="simState.pelCurva='bordas'; renderSimulador()">
+              <span class="sim-check-box">1</span>
+              <span>Colar as bordas curvas primeiro e esticar a película para o meio</span>
+            </button>
+            <button type="button" class="sim-check-btn ${cOk?'checked':''}" onclick="simState.pelCurva='centro'; renderSimulador()">
+              <span class="sim-check-box">${cOk ? svgCheck() : '2'}</span>
+              <span>Espatular o centro plano primeiro, moldar as bordas curvas com calma e avisar que micro-bolhas somem em 24–48h</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="causal-note ${etapaOk ? '' : (temErro ? 'err' : 'warn')}">
+        ${etapaOk
+          ? '<strong>Especialista em películas!</strong> Vidro 5D (R$ 30) atrapalha sensor ultrassônico (Linha S), Privacidade/Fosca atrapalham sensor ótico, e Hidrogel (R$ 50) encaixa perfeito em telas curvas.'
+          : (temErro
+            ? '<strong>Revise a opção em vermelho:</strong> sensor sônico sofre com Vidro 5D; sensor ótico sofre com Privacidade ou Fosca; tela curva sempre começa pelo centro plano.'
+            : 'Acerte os 3 cenários acima (A, B e C) para liberar a Prova Prática.')}
       </div>
     `;
   }
@@ -2420,14 +2536,14 @@ function renderQuiz() {
   card.classList.toggle('quiz-hit', Boolean(acertouAtual));
 
   if (quizFinished) {
-    const aprovado = quizScore >= 15;
+    const aprovado = quizScore >= 18;
     card.innerHTML = `
       <h2>${aprovado ? 'Aprovado na Prova de Balcão' : 'Vale revisar os pontos e tentar de novo'}</h2>
       <p class="focus-intro">Você acertou <strong class="num" style="color:var(--mint);">${quizScore} de ${QUIZ.length}</strong> cenários reais da operação Vibe Eletronics.</p>
       <div class="causal-note ${aprovado ? '' : 'warn'}">
         ${aprovado
-          ? 'Excelente domínio das diretrizes de manutenção, garantias, vendas, postura, limpeza e caixa. Clique abaixo para enviar seu resultado no WhatsApp do Rafael (22) 98168-0038.'
-          : 'A meta recomendada é 15/20 (75%). Revise as aulas correspondentes ou o Simulador e refaça a prova.'}
+          ? 'Excelente domínio das diretrizes de manutenção, garantias, vendas, postura, limpeza, caixa e películas. Clique abaixo para enviar seu resultado no WhatsApp do Rafael (22) 98168-0038.'
+          : 'A meta recomendada é 18/23 (~78%). Revise as aulas correspondentes ou o Simulador e refaça a prova.'}
       </div>
       <div class="focus-footer">
         <button type="button" class="btn-secondary" onclick="reiniciarQuiz()">Refazer prova</button>
@@ -2487,7 +2603,7 @@ function enviarWhatsAppGerencia() {
   const nVid = doneSet.size;
   const nSim = simDoneSet.size;
   const notaTxt = quizBest ? `${quizBest.score}/${QUIZ.length}` : 'ainda não realizada';
-  const msg = `Olá Rafael! Sou ${nome} e finalizei o Treinamento Vibe Loja:\n• Aulas em vídeo: ${nVid}/15\n• Simulador de Balcão: ${nSim}/${TOTAL_SIMS}\n• Prova Prática: ${notaTxt}`;
+  const msg = `Olá Rafael! Sou ${nome} e finalizei o Treinamento Vibe Loja:\n• Aulas em vídeo: ${nVid}/${AULAS.length}\n• Simulador de Balcão: ${nSim}/${TOTAL_SIMS}\n• Prova Prática: ${notaTxt}`;
   window.open(`https://wa.me/5522981680038?text=${encodeURIComponent(msg)}`, '_blank');
 }
 document.getElementById('btn-wpp-gerencia').addEventListener('click', enviarWhatsAppGerencia);
