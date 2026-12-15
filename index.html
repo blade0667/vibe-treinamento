@@ -1012,6 +1012,32 @@ footer {
   color: var(--dim);
 }
 
+/* MODO EMBED (DENTRO DO APP LOJA DESKTOP / WEB) */
+body.is-embed .brand,
+body.is-embed .top-right,
+body.is-embed footer {
+  display: none !important;
+}
+body.is-embed .topbar-in {
+  min-height: 48px;
+  justify-content: space-between;
+}
+.embed-operador-pill {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+}
+body.is-embed .embed-operador-pill {
+  display: inline-flex;
+}
+
 @media (max-width: 680px) {
   .seller-bar { width: 100%; }
   .seller-select { flex: 1; max-width: none; min-width: 0; }
@@ -1055,6 +1081,11 @@ footer {
         <span class="mode-count num" id="nav-cnt-quiz">0/23</span>
       </button>
     </nav>
+
+    <div class="embed-operador-pill" id="embed-op-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span id="embed-op-nome">Operador</span>
+    </div>
 
     <div class="top-right">
       <div class="seller-bar">
@@ -2608,14 +2639,59 @@ function enviarWhatsAppGerencia() {
 }
 document.getElementById('btn-wpp-gerencia').addEventListener('click', enviarWhatsAppGerencia);
 
+// Suporte ao modo integrado dentro do App Loja Desktop/Web (?embed=1&vendedor=...&loja=...)
+const URL_PARAMS = new URLSearchParams(window.location.search);
+const IS_EMBED = URL_PARAMS.get('embed') === '1';
+if (IS_EMBED) document.body.classList.add('is-embed');
+
+function sincronizarVendedorExterno(nomeRaw, lojaRaw) {
+  const nome = String(nomeRaw || '').trim();
+  const loja = String(lojaRaw || '').trim().replace(/^Vibe\s*Eletronics\s*-?\s*/i, '').trim();
+  if (!nome || nome.toLowerCase() === 'carregando...' || nome.toLowerCase() === 'selecionar') return;
+
+  const alvoNorm = nome.toLowerCase();
+  let perfil = storePerfis.perfis.find(p => String(p.nome || '').trim().toLowerCase() === alvoNorm);
+  if (!perfil) {
+    perfil = {
+      id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      nome,
+      loja,
+      done: [],
+      simDone: [],
+      quizBest: null,
+      createdAt: new Date().toISOString()
+    };
+    storePerfis.perfis.push(perfil);
+  } else if (loja && !perfil.loja) {
+    perfil.loja = loja;
+  }
+  const embedLbl = document.getElementById('embed-op-nome');
+  if (embedLbl) embedLbl.textContent = loja ? `${perfil.nome} · ${loja}` : perfil.nome;
+  selecionarPerfil(perfil.id);
+}
+
+window.addEventListener('message', (ev) => {
+  const d = ev.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.tipo === 'vibe_set_vendedor' && d.vendedor) {
+    sincronizarVendedorExterno(d.vendedor, d.loja || '');
+  }
+});
+
 // Inicialização: carrega perfil ativo e abre na primeira aula pendente
-carregarEstadoDoPerfilAtivo();
-renderSelectVendedores();
-const primeiraPendente = AULAS.findIndex(a => !doneSet.has(a.id));
-aulaAtualIdx = primeiraPendente === -1 ? 0 : primeiraPendente;
-atualizarMetricas();
-selecionarAula(aulaAtualIdx, false);
-if (!storePerfis.perfis.length) abrirModalPerfis();
+const vendParam = URL_PARAMS.get('vendedor');
+const lojaParam = URL_PARAMS.get('loja') || '';
+if (vendParam) {
+  sincronizarVendedorExterno(vendParam, lojaParam);
+} else {
+  carregarEstadoDoPerfilAtivo();
+  renderSelectVendedores();
+  const primeiraPendente = AULAS.findIndex(a => !doneSet.has(a.id));
+  aulaAtualIdx = primeiraPendente === -1 ? 0 : primeiraPendente;
+  atualizarMetricas();
+  selecionarAula(aulaAtualIdx, false);
+  if (!IS_EMBED && !storePerfis.perfis.length) abrirModalPerfis();
+}
 </script>
 </body>
 </html>
