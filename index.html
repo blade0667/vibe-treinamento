@@ -1039,6 +1039,119 @@ body.is-embed .embed-operador-pill {
   display: inline-flex;
 }
 
+/* ABA PROGRESSO (ADMIN MULTI-LOJAS) */
+.mode-btn.admin-only { display: none; }
+body.is-admin .mode-btn.admin-only { display: inline-flex; }
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 720px) {
+  .admin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.admin-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.admin-kpi strong {
+  display: block;
+  font-family: "Oswald", sans-serif;
+  font-size: 26px;
+  color: var(--mint);
+  line-height: 1.05;
+}
+.admin-kpi span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.admin-search {
+  min-width: 210px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+}
+.admin-search:focus { border-color: var(--mint); }
+.admin-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 680px;
+}
+.admin-table th {
+  text-align: left;
+  padding: 11px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.admin-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: var(--surface-2); }
+.mini-bar {
+  width: 78px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.mini-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+}
+.loja-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.admin-auth-box {
+  max-width: 440px;
+  margin: 16px auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 20px;
+}
+
 @media (max-width: 680px) {
   .seller-bar { width: 100%; }
   .seller-select { flex: 1; max-width: none; min-width: 0; }
@@ -1080,6 +1193,11 @@ body.is-embed .embed-operador-pill {
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Prova</span>
         <span class="mode-count num" id="nav-cnt-quiz">0/23</span>
+      </button>
+      <button type="button" class="mode-btn admin-only" data-mode="progresso" id="btn-mode-progresso" onclick="setMode('progresso')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Progresso</span>
+        <span class="mode-count num" id="nav-cnt-equipe">0</span>
       </button>
     </nav>
 
@@ -1229,18 +1347,23 @@ body.is-embed .embed-operador-pill {
     </div>
   </section>
 
-  <!-- MODO 3: PROVA PRÁTICA COM FEEDBACK CAUSAL (8 CENÁRIOS) -->
+  <!-- MODO 3: PROVA PRÁTICA COM FEEDBACK CAUSAL (23 CENÁRIOS) -->
   <section id="panel-prova" class="view-panel">
     <div class="focused-shell">
       <div class="step-header">
         <div class="step-dots" id="quiz-dots"></div>
-        <span class="step-counter num" id="quiz-counter">Questão 1 de 20</span>
+        <span class="step-counter num" id="quiz-counter">Questão 1 de 23</span>
       </div>
 
       <div class="lesson-card-focus" id="quiz-card">
         <!-- Renderizado dinamicamente -->
       </div>
     </div>
+  </section>
+
+  <!-- MODO 4: PROGRESSO DA EQUIPE (SOMENTE MODO ADMIN — TODAS AS 7 LOJAS) -->
+  <section id="panel-progresso" class="view-panel">
+    <div id="admin-progresso-root"></div>
   </section>
 
   <!-- ENVIO DE RELATÓRIO PARA A GERÊNCIA -->
@@ -1617,7 +1740,106 @@ const KEY_NAME = 'vibeTreinamento_name_v1';
 const KEY_SIM  = 'vibeTreinamento_sim_v2';
 const KEY_QUIZ = 'vibeTreinamento_quiz_v2';
 const KEY_PERFIS = 'vibeTreinamento_perfis_v1';
+const KEY_SYNC_URL = 'vibeTreinamento_syncUrl_v1';
 const TOTAL_SIMS = 9;
+const LOJAS_VIBE = ['Noi', 'Sky', 'Princesa', 'Fox', 'Manguinhos', 'Pedras', 'Cem Braças'];
+
+let syncUrl = (localStorage.getItem(KEY_SYNC_URL) || '').trim();
+let isAdminMode = false;
+let adminToken = '';
+let equipeLista = [];
+let equipeAtualizadoEm = '';
+let equipeLojaFiltro = 'todas';
+let equipeBusca = '';
+let equipeLoading = false;
+let equipeErro = '';
+let _syncTimer = null;
+
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function definirSyncUrl(url) {
+  const limpa = String(url || '').trim();
+  if (limpa && /^https:\/\/script\.google\.com\/macros\/s\//i.test(limpa)) {
+    syncUrl = limpa;
+    try { localStorage.setItem(KEY_SYNC_URL, limpa); } catch {}
+  }
+}
+
+function syncSalvarNuvem(perfil) {
+  if (!syncUrl || !perfil || !perfil.nome) return;
+  const nome = String(perfil.nome).trim();
+  if (!nome || nome.toLowerCase() === 'vendedor 1' || nome.toLowerCase() === 'vendedor(a)') return;
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(() => {
+    const payload = {
+      acao: 'treinamento_salvar',
+      vendedor: nome,
+      loja: perfil.loja || '',
+      done: [...(perfil.done || [])],
+      simDone: [...(perfil.simDone || [])],
+      quizBest: perfil.quizBest || null,
+      totalAulas: AULAS.length,
+      totalSims: TOTAL_SIMS,
+      totalQuiz: QUIZ.length
+    };
+    fetch(syncUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }, 500);
+}
+
+async function syncPuxarNuvem(perfil) {
+  if (!syncUrl || !perfil || !perfil.nome) return;
+  const nome = String(perfil.nome).trim();
+  if (!nome || nome.toLowerCase() === 'vendedor 1' || nome.toLowerCase() === 'vendedor(a)') return;
+  try {
+    const u = `${syncUrl}?api=treinamento_get&vendedor=${encodeURIComponent(nome)}`;
+    const res = await fetch(u);
+    const json = await res.json();
+    if (!json || !json.ok || !json.dados) return;
+    const rem = json.dados;
+    const ativo = getPerfilAtivo();
+    if (!ativo || ativo.id !== perfil.id) return;
+
+    let mudou = false;
+    (rem.done || []).forEach(id => {
+      if (!doneSet.has(String(id))) { doneSet.add(String(id)); mudou = true; }
+    });
+    (rem.simDone || []).forEach(idx => {
+      const n = Number(idx);
+      if (!isNaN(n) && !simDoneSet.has(n)) { simDoneSet.add(n); mudou = true; }
+    });
+    if (rem.quizBest && typeof rem.quizBest.score === 'number') {
+      if (!quizBest || rem.quizBest.score > quizBest.score) {
+        quizBest = rem.quizBest;
+        mudou = true;
+      }
+    }
+    if (rem.loja && !ativo.loja) {
+      ativo.loja = rem.loja;
+      mudou = true;
+    }
+    if (mudou) {
+      ativo.done = [...doneSet];
+      ativo.simDone = [...simDoneSet];
+      ativo.quizBest = quizBest;
+      localStorage.setItem(KEY_PERFIS, JSON.stringify(storePerfis));
+      renderSelectVendedores();
+      atualizarMetricas();
+      selecionarAula(aulaAtualIdx, false);
+      if (modeAtual === 'simulador') renderSimulador();
+      if (modeAtual === 'prova') renderQuiz();
+    }
+  } catch {}
+}
 
 function carregarStorePerfis() {
   try {
@@ -1677,6 +1899,7 @@ function salvarStorePerfis() {
   }
   localStorage.setItem(KEY_PERFIS, JSON.stringify(storePerfis));
   renderSelectVendedores();
+  if (p) syncSalvarNuvem(p);
 }
 
 function garantirPerfilParaSalvar() {
@@ -1789,6 +2012,8 @@ function selecionarPerfil(id) {
   if (modeAtual === 'simulador') renderSimulador();
   if (modeAtual === 'prova') renderQuiz();
   renderListaPerfisModal();
+  const ativoAtual = getPerfilAtivo();
+  if (ativoAtual) syncPuxarNuvem(ativoAtual);
 }
 
 function abrirModalPerfis() {
@@ -1879,6 +2104,8 @@ function excluirPerfil(id) {
   if (modeAtual === 'simulador') renderSimulador();
   if (modeAtual === 'prova') renderQuiz();
   renderListaPerfisModal();
+  const ativoAtual = getPerfilAtivo();
+  if (ativoAtual) syncPuxarNuvem(ativoAtual);
 }
 
 function svgCheck() {
@@ -1904,6 +2131,12 @@ function setMode(mode) {
     h.textContent = `Simulador de Balcão — ${TOTAL_SIMS} práticas guiadas`;
     l.textContent = 'Complete cada ação real do balcão para destravar a próxima etapa: triagem, estoque, banho químico, autorização, envio, entrega, vendas, caixa e películas.';
     renderSimulador();
+  } else if (mode === 'progresso') {
+    document.getElementById('player-video').pause();
+    h.textContent = 'Progresso da Equipe — Todas as 7 Lojas';
+    l.textContent = 'Acompanhe em tempo real vídeos assistidos, práticas do simulador e notas da prova de todos os funcionários da rede Vibe Eletronics.';
+    renderProgressoAdmin();
+    if (syncUrl && adminToken && !equipeLoading) carregarProgressoEquipe();
   } else {
     document.getElementById('player-video').pause();
     h.textContent = `Prova Prática de Balcão — ${QUIZ.length} cenários reais`;
@@ -2642,6 +2875,220 @@ function renderQuiz() {
   `;
 }
 
+/* ==================== MODO 4: PROGRESSO ADMIN (7 LOJAS) ==================== */
+function aplicarModoAdmin(ativo, token) {
+  isAdminMode = Boolean(ativo);
+  if (token) adminToken = String(token).trim();
+  else if (!isAdminMode) adminToken = '';
+  document.body.classList.toggle('is-admin', isAdminMode);
+  if (!isAdminMode && modeAtual === 'progresso') {
+    setMode('videos');
+  } else if (isAdminMode && modeAtual === 'progresso') {
+    if (syncUrl && adminToken) carregarProgressoEquipe();
+    else renderProgressoAdmin();
+  }
+}
+
+function formatarDataPtBr(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function normalizarNomeLoja(s) {
+  return String(s || '')
+    .trim()
+    .replace(/^Vibe\s*Eletronics\s*-?\s*/i, '')
+    .replace(/^Vibe\s+/i, '')
+    .trim();
+}
+
+async function carregarProgressoEquipe() {
+  if (!syncUrl || !adminToken) {
+    renderProgressoAdmin();
+    return;
+  }
+  equipeLoading = true;
+  equipeErro = '';
+  renderProgressoAdmin();
+  try {
+    const u = `${syncUrl}?api=treinamento_listar&token=${encodeURIComponent(adminToken)}`;
+    const res = await fetch(u);
+    const json = await res.json();
+    if (!json || !json.ok) {
+      equipeErro = (json && json.erro) ? json.erro : 'Não foi possível carregar o progresso da equipe.';
+      if (/senha|inválid/i.test(equipeErro)) adminToken = '';
+    } else {
+      equipeLista = (json.dados && Array.isArray(json.dados.itens)) ? json.dados.itens : [];
+      equipeAtualizadoEm = (json.dados && json.dados.atualizadoEm) || new Date().toISOString();
+      const cntEl = document.getElementById('nav-cnt-equipe');
+      if (cntEl) cntEl.textContent = String(equipeLista.length);
+    }
+  } catch (err) {
+    equipeErro = 'Falha de conexão com a planilha central. Verifique a internet e tente novamente.';
+  } finally {
+    equipeLoading = false;
+    renderProgressoAdmin();
+  }
+}
+
+function submeterAuthAdmin(e) {
+  e.preventDefault();
+  const inpUrl = document.getElementById('inp-admin-sync-url');
+  const inpSenha = document.getElementById('inp-admin-senha');
+  if (inpUrl && inpUrl.value.trim()) definirSyncUrl(inpUrl.value.trim());
+  const senha = inpSenha ? inpSenha.value.trim() : '';
+  if (!syncUrl) {
+    equipeErro = 'Informe a URL de sincronização do servidor central.';
+    renderProgressoAdmin();
+    return;
+  }
+  if (!senha) {
+    equipeErro = 'Digite a senha de administrador.';
+    renderProgressoAdmin();
+    return;
+  }
+  adminToken = senha;
+  carregarProgressoEquipe();
+}
+
+function setFiltroLojaAdmin(loja) {
+  equipeLojaFiltro = loja;
+  renderProgressoAdmin();
+}
+
+function renderProgressoAdmin() {
+  const root = document.getElementById('admin-progresso-root');
+  if (!root) return;
+
+  if (!syncUrl || !adminToken) {
+    root.innerHTML = `
+      <div class="admin-auth-box">
+        <h2 style="font-family:'Oswald',sans-serif;font-size:21px;margin-bottom:6px;">Acesso Administrativo · Progresso da Equipe</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+          No App Loja Desktop em Modo Admin o acesso é automático. Para consultar fora do app, informe a senha de administrador.
+        </p>
+        ${equipeErro ? `<div class="causal-note err" style="margin-bottom:12px;">${escHtml(equipeErro)}</div>` : ''}
+        <form onsubmit="submeterAuthAdmin(event)" style="display:grid;gap:10px;">
+          ${!syncUrl ? `
+            <div>
+              <label for="inp-admin-sync-url" style="display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">URL de Sincronização (Apps Script)</label>
+              <input id="inp-admin-sync-url" class="profile-field" type="url" placeholder="https://script.google.com/macros/s/.../exec" required>
+            </div>
+          ` : ''}
+          <div>
+            <label for="inp-admin-senha" style="display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">Senha de Administrador</label>
+            <input id="inp-admin-senha" class="profile-field" type="password" placeholder="Digite a senha admin" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-primary">Entrar e carregar todas as lojas</button>
+        </form>
+      </div>
+    `;
+    return;
+  }
+
+  const buscaNorm = equipeBusca.trim().toLowerCase();
+  const filtrados = equipeLista.filter(item => {
+    const lj = normalizarNomeLoja(item.loja);
+    if (equipeLojaFiltro !== 'todas') {
+      if (equipeLojaFiltro === '__sem__') {
+        if (lj) return false;
+      } else if (lj.toLowerCase() !== equipeLojaFiltro.toLowerCase()) {
+        return false;
+      }
+    }
+    if (buscaNorm) {
+      const alvo = `${item.vendedor} ${lj}`.toLowerCase();
+      if (!alvo.includes(buscaNorm)) return false;
+    }
+    return true;
+  });
+
+  const totalFunc = filtrados.length;
+  const concluidos = filtrados.filter(x => Number(x.pct) >= 100).length;
+  const mediaPct = totalFunc ? Math.round(filtrados.reduce((acc, x) => acc + Number(x.pct || 0), 0) / totalFunc) : 0;
+  const aprovados = filtrados.filter(x => x.quizBest && Number(x.quizBest.score) >= 18).length;
+
+  const contPorLoja = {};
+  equipeLista.forEach(item => {
+    const lj = normalizarNomeLoja(item.loja) || '__sem__';
+    contPorLoja[lj] = (contPorLoja[lj] || 0) + 1;
+  });
+
+  const tabsHtml = [
+    `<button type="button" class="ftab ${equipeLojaFiltro === 'todas' ? 'active' : ''}" onclick="setFiltroLojaAdmin('todas')">Todas (${equipeLista.length})</button>`,
+    ...LOJAS_VIBE.map(lj => {
+      const c = contPorLoja[lj] || 0;
+      return `<button type="button" class="ftab ${equipeLojaFiltro === lj ? 'active' : ''}" onclick="setFiltroLojaAdmin('${lj}')">${lj} (${c})</button>`;
+    }),
+    ...(contPorLoja['__sem__'] ? [`<button type="button" class="ftab ${equipeLojaFiltro === '__sem__' ? 'active' : ''}" onclick="setFiltroLojaAdmin('__sem__')">Sem filial (${contPorLoja['__sem__']})</button>`] : [])
+  ].join('');
+
+  const linhasHtml = equipeLoading && !equipeLista.length
+    ? `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted);">Carregando progresso de todas as lojas...</td></tr>`
+    : !filtrados.length
+      ? `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted);">Nenhum funcionário encontrado neste filtro. Assim que os vendedores assistirem aulas ou fizerem práticas no App Loja, o progresso aparece aqui automaticamente.</td></tr>`
+      : filtrados.map(item => {
+          const lj = normalizarNomeLoja(item.loja) || '—';
+          const pct = Math.max(0, Math.min(100, Number(item.pct || 0)));
+          const quizAprov = item.quizBest && Number(item.quizBest.score) >= 18;
+          const provaCor = item.quizBest ? (quizAprov ? 'var(--mint)' : 'var(--amber)') : 'var(--dim)';
+          return `
+            <tr>
+              <td><strong style="color:var(--text);">${escHtml(item.vendedor)}</strong></td>
+              <td><span class="loja-pill">${escHtml(lj)}</span></td>
+              <td class="num">${escHtml(item.videosStr || '0/20')}</td>
+              <td class="num">${escHtml(item.praticasStr || '0/9')}</td>
+              <td class="num" style="font-weight:700;color:${provaCor};">${escHtml(item.provaStr || '—')}</td>
+              <td class="num" style="white-space:nowrap;">
+                <span class="mini-bar"><i style="width:${pct}%"></i></span>
+                <strong style="color:${pct >= 100 ? 'var(--mint)' : 'var(--text)'};">${pct}%</strong>
+              </td>
+              <td class="num" style="font-size:12px;color:var(--dim);white-space:nowrap;">${escHtml(formatarDataPtBr(item.atualizadoEm))}</td>
+            </tr>
+          `;
+        }).join('');
+
+  root.innerHTML = `
+    ${equipeErro ? `<div class="causal-note err" style="margin-bottom:14px;">${escHtml(equipeErro)}</div>` : ''}
+    <div class="admin-kpi-grid">
+      <div class="admin-kpi"><strong class="num">${totalFunc}</strong><span>Funcionários no filtro</span></div>
+      <div class="admin-kpi"><strong class="num">${concluidos}</strong><span>Concluídos (100%)</span></div>
+      <div class="admin-kpi"><strong class="num">${mediaPct}%</strong><span>Média geral</span></div>
+      <div class="admin-kpi"><strong class="num">${aprovados}</strong><span>Aprovados na Prova (≥18)</span></div>
+    </div>
+
+    <div class="admin-toolbar">
+      <div class="filter-tabs">${tabsHtml}</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="search" class="admin-search" placeholder="Buscar funcionário..." value="${escHtml(equipeBusca)}" oninput="equipeBusca=this.value; renderProgressoAdmin();">
+        <button type="button" class="btn-secondary" onclick="carregarProgressoEquipe()" ${equipeLoading ? 'disabled' : ''}>
+          <span>${equipeLoading ? 'Atualizando...' : 'Atualizar'}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Funcionário</th>
+            <th>Filial</th>
+            <th>Vídeos</th>
+            <th>Práticas</th>
+            <th>Prova</th>
+            <th>Progresso</th>
+            <th>Último acesso</th>
+          </tr>
+        </thead>
+        <tbody>${linhasHtml}</tbody>
+      </table>
+    </div>
+    ${equipeAtualizadoEm ? `<div style="margin-top:8px;font-size:11.5px;color:var(--dim);text-align:right;">Última atualização: ${escHtml(formatarDataPtBr(equipeAtualizadoEm))}</div>` : ''}
+  `;
+}
+
 /* ==================== WHATSAPP RAFAEL ==================== */
 function enviarWhatsAppGerencia() {
   const p = getPerfilAtivo();
@@ -2658,6 +3105,8 @@ document.getElementById('btn-wpp-gerencia').addEventListener('click', enviarWhat
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const IS_EMBED = URL_PARAMS.get('embed') === '1';
 if (IS_EMBED) document.body.classList.add('is-embed');
+if (URL_PARAMS.get('sync')) definirSyncUrl(URL_PARAMS.get('sync'));
+if (URL_PARAMS.get('admin') === '1') aplicarModoAdmin(true, '');
 
 function sincronizarVendedorExterno(nomeRaw, lojaRaw) {
   const nome = String(nomeRaw || '').trim();
@@ -2688,8 +3137,14 @@ function sincronizarVendedorExterno(nomeRaw, lojaRaw) {
 window.addEventListener('message', (ev) => {
   const d = ev.data;
   if (!d || typeof d !== 'object') return;
-  if (d.tipo === 'vibe_set_vendedor' && d.vendedor) {
-    sincronizarVendedorExterno(d.vendedor, d.loja || '');
+  if (d.tipo === 'vibe_set_vendedor') {
+    if (d.syncUrl) definirSyncUrl(d.syncUrl);
+    if (typeof d.admin === 'boolean') {
+      aplicarModoAdmin(d.admin, d.adminToken || '');
+    }
+    if (d.vendedor) {
+      sincronizarVendedorExterno(d.vendedor, d.loja || '');
+    }
   }
 });
 
