@@ -1068,7 +1068,7 @@ body.is-embed .embed-operador-pill {
       <button type="button" class="mode-btn active" data-mode="videos" onclick="setMode('videos')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         <span>Aulas</span>
-        <span class="mode-count num" id="nav-cnt-vid">0/19</span>
+        <span class="mode-count num" id="nav-cnt-vid">0/20</span>
       </button>
       <button type="button" class="mode-btn" data-mode="simulador" onclick="setMode('simulador')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
@@ -1101,12 +1101,12 @@ body.is-embed .embed-operador-pill {
 <main class="wrap" id="topo">
   <section class="status-strip">
     <div class="status-left">
-      <h1 id="page-heading">Treinamento Vibe Loja — 19 aulas práticas</h1>
+      <h1 id="page-heading">Treinamento Vibe Loja — 20 aulas práticas</h1>
       <p id="page-lead">Assista aos vídeos verticais na ordem, pratique os fluxos no Simulador e feche com a Prova de Balcão.</p>
     </div>
     <div class="status-metrics">
       <div class="metric-box">
-        <span class="metric-val num" id="m-videos">0/19</span>
+        <span class="metric-val num" id="m-videos">0/20</span>
         <span class="metric-lbl">Vídeos</span>
       </div>
       <div class="metric-box">
@@ -1167,9 +1167,9 @@ body.is-embed .embed-operador-pill {
       <div class="curriculum-col">
         <div class="filter-bar">
           <div class="filter-tabs" id="filtros-trilha">
-            <button type="button" class="ftab active" data-f="todas">Todas (19)</button>
+            <button type="button" class="ftab active" data-f="todas">Todas (20)</button>
             <button type="button" class="ftab" data-f="app">App Vibe Loja (7)</button>
-            <button type="button" class="ftab" data-f="operacao">Operação e Vendas (8)</button>
+            <button type="button" class="ftab" data-f="operacao">Operação e Vendas (9)</button>
             <button type="button" class="ftab" data-f="peliculas">Películas (4)</button>
             <button type="button" class="ftab" data-f="pendentes">Faltam assistir</button>
           </div>
@@ -1302,14 +1302,15 @@ const AULAS = [
   { id: '09', trilha: 'op', file: '09-Atendimento-ao-cliente.mp4', titulo: 'Atendimento ao cliente', sub: 'Postura, abordagem e conversão no balcão', pontos: ['Receba com agilidade, escute o problema completo e passe clareza sobre prazos e valores.', 'Ofereça película de proteção na troca de frontal para evitar perda de garantia.', 'Mantenha comunicação transparente pelo WhatsApp em todas as etapas.'] },
   { id: '10', trilha: 'op', file: '10-Turno-e-loja.mp4', titulo: 'Turno e loja', sub: 'Abertura, organização, vitrine e passagem de turno', pontos: ['Produtos expostos limpos, conferidos e carregados.', 'Itens abertos para teste sempre voltam para a caixa.', 'Faça passagem de turno clara sobre OS urgentes e pendências.'] },
   { id: '11', trilha: 'op', file: '11-Caixa-abrir-e-fechar.mp4', titulo: 'Caixa: abrir e fechar', sub: 'Conferência de fundo, sangria e fechamento', pontos: ['Confira o fundo de caixa na abertura e registre todas as saídas no Hiper.', 'Bata dinheiro, Pix e maquininhas no fechamento sem deixar divergências sem justificativa.'] },
-  { id: '12', trilha: 'op', file: '12-Garantia-de-produtos.mp4', titulo: 'Garantia de produtos', sub: 'Regras de troca, foto no grupo e SAC', pontos: ['Toda garantia de produto é registrada com foto no grupo e saída lançada no Hiper.', 'Entregue o flyer com o contato da loja. SAC: (22) 98183-7583 (seg–sex, sáb até 12h).'] },
+  { id: '12', trilha: 'op', file: '12-Garantia-de-produtos.mp4', titulo: 'Garantia de produtos', sub: 'Testes (20 min carga), nota, embalagem, conflito 50% e SAC', novo: true, pontos: ['Antes de aceitar: carregue o produto por no mínimo 20 minutos, averigue o funcionamento e comprove o defeito.', 'Exija nota fiscal (ou foto/comprovante), embalagem original e limpe com lenço/álcool mostrando e fotografando eventuais marcas.', 'Peça prazo de testes quando necessário (24h em compras de 3 a 7 dias; até 48h após 7 dias).', 'Eventual conflito com garantia negada: ofereça uma mercadoria nova pela metade do preço (50%) para resolver sem desgaste.', 'Registre com foto no grupo, lance saída no Hiper e entregue o flyer. SAC: (22) 98183-7583.'] },
   { id: '13', trilha: 'op', file: '13-Carregadores-e-energia.mp4', titulo: 'Carregadores e energia', sub: 'Potência, compatibilidade e como indicar', pontos: ['Identifique o padrão do aparelho (USB-C, Lightning, Turbo/PD) antes de indicar.', 'Explique a diferença entre carregadores econômicos e originais/turbo certificados.'] },
   { id: '14', trilha: 'op', file: '14-Peliculas-e-acessorios.mp4', titulo: 'Películas e acessórios', sub: 'Tipos de película, aplicação e venda casada', pontos: ['Conheça a diferença entre 3D, privacidade e hidrogel para indicar o melhor para cada cliente.', 'Sempre ofereça película e capa junto com trocas de tela ou celulares novos.'] },
   { id: '15', trilha: 'op', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] },
   { id: '16', trilha: 'pel', file: '16-Tipos-de-pelicula-e-precos.mp4', titulo: 'Películas: Vidro 5D e Hidrogel', sub: 'Preços (R$ 30 / R$ 50), 4 tipos de hidrogel, vantagens e desvantagens', novo: true, pontos: ['Vidro 5D: R$ 30 (Transparente ou Privacidade) — toque rígido de vidro e impacto direto; não adere bem em tela curva e pode atrapalhar biometria sônica.', 'Hidrogel (Máquina de Corte): R$ 50 em qualquer versão — Transparente, Fosca, Privacidade Transparente e Privacidade Fosca.', 'Hidrogel encaixa perfeitamente em telas curvas e auto-regenera micro-riscos; versões foscas/privacidade reduzem levemente o brilho.'] },
   { id: '17', trilha: 'pel', file: '17-Biometria-otico-e-sonico.mp4', titulo: 'Biometria na tela: Ótico vs Sônico', sub: 'Qual película funciona em cada sensor sem perder a digital', novo: true, pontos: ['Sensor Ultrassônico/Sônico (ex.: Samsung Linha S): película de Vidro 5D afeta/bloqueia a digital — indique Hidrogel Transparente (R$ 50).', 'Sensor Ótico (linha A, Motorola, Xiaomi, etc.): película Privacidade ou Fosca (mesmo hidrogel) interfere na luz do sensor.', 'Regra de ouro: sempre avise o cliente ANTES de aplicar se houver interferência na biometria.'] },
   { id: '18', trilha: 'pel', file: '18-Aplicacao-de-Vidro-5D.mp4', titulo: 'Aplicação de Vidro 5D (Passo a passo)', sub: 'Limpeza em 3 tempos, alinhamento, bolhas e resgate de poeira', novo: true, pontos: ['Limpeza em 3 tempos: lenço úmido → microfibra seca → adesivo tira-poeira conferindo contra a luz.', 'Segure pelas bordas sem tocar na cola e alinhe pelo alto-falante, câmera frontal e laterais.', 'Se entrar um cisco, levante de leve pela ponta sem dobrar o vidro e pesque com o adesivo.'] },
-  { id: '19', trilha: 'pel', file: '19-Maquina-de-corte-e-Hidrogel.mp4', titulo: 'Máquina de Corte e Hidrogel', sub: 'Orientação da folha, telas retas e telas curvas', novo: true, pontos: ['Na máquina Mechanic E360 Max: folha de Celular/Smartwatch entra DEITADA (horizontal); folha de Tablet (200×300 mm) entra EM PÉ (vertical).', 'Tela reta: alinhe, levante metade 1 e espatule firme sem parar no meio; repita na metade 2 e retire o filme superior.', 'Tela curva: espatule o centro plano primeiro, molde as bordas curvas do centro para fora, firme com o pano e avise que micro-bolhas somem em 24–48h.'] }
+  { id: '19', trilha: 'pel', file: '19-Maquina-de-corte-e-Hidrogel.mp4', titulo: 'Máquina de Corte e Hidrogel', sub: 'Orientação da folha, telas retas e telas curvas', novo: true, pontos: ['Na máquina Mechanic E360 Max: folha de Celular/Smartwatch entra DEITADA (horizontal); folha de Tablet (200×300 mm) entra EM PÉ (vertical).', 'Tela reta: alinhe, levante metade 1 e espatule firme sem parar no meio; repita na metade 2 e retire o filme superior.', 'Tela curva: espatule o centro plano primeiro, molde as bordas curvas do centro para fora, firme com o pano e avise que micro-bolhas somem em 24–48h.'] },
+  { id: '20', trilha: 'op', file: '20-TV-Box-e-Repetidor-WiFi.mp4', titulo: 'TV Box e Repetidor Wi-Fi', sub: 'Como orientar o cliente na venda e evitar devoluções', novo: true, pontos: ['TV Box: opção de entrada via HDMI, mais simples/lenta e depende de boa internet; nunca prometa canais pagos ou apps grátis para sempre.', 'Para clientes que buscam mais velocidade e estabilidade, indique Fire Stick Lite ou Chromecast com Google TV.', 'Repetidor Wi-Fi: repete o sinal existente (não aumenta a velocidade da internet) e precisa ser ligado na tomada NO MEIO DO CAMINHO onde o sinal ainda chega bom — nunca onde o sinal já é zero.'] }
 ];
 
 const QUIZ = [
