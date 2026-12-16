@@ -596,11 +596,6 @@ svg { display: block; flex-shrink: 0; }
 .lesson-row.playing {
   background: var(--surface-3);
 }
-.lesson-row.playing .lr-num {
-  background: var(--mint);
-  color: var(--mint-ink);
-  border-color: var(--mint);
-}
 .lr-num {
   font-family: "Oswald", sans-serif;
   font-size: 16px;
@@ -614,6 +609,12 @@ svg { display: block; flex-shrink: 0; }
 .lesson-row.done .lr-num {
   color: var(--mint);
   border-color: rgba(79, 240, 210, 0.45);
+}
+.lesson-row.playing .lr-num,
+.lesson-row.done.playing .lr-num {
+  background: var(--mint);
+  color: var(--mint-ink);
+  border-color: var(--mint);
 }
 .lr-main { min-width: 0; }
 .lr-title-line {
@@ -1169,7 +1170,7 @@ body.is-embed .embed-operador-pill {
           <div class="filter-tabs" id="filtros-trilha">
             <button type="button" class="ftab active" data-f="todas">Todas (20)</button>
             <button type="button" class="ftab" data-f="app">App Vibe Loja (7)</button>
-            <button type="button" class="ftab" data-f="operacao">Operação e Vendas (9)</button>
+            <button type="button" class="ftab" data-f="operacao">Operação e Produtos (8)</button>
             <button type="button" class="ftab" data-f="peliculas">Películas (4)</button>
             <button type="button" class="ftab" data-f="pendentes">Faltam assistir</button>
           </div>
@@ -1201,6 +1202,14 @@ body.is-embed .embed-operador-pill {
             <span>Vidro 5D (R$ 30) · Hidrogel (R$ 50) · Biometria e Máquina de Corte</span>
           </div>
           <div class="lesson-list" id="list-pel"></div>
+        </div>
+
+        <div id="trilha-fim" class="track-block">
+          <div class="track-head">
+            <h2>Fechamento · Regras de Ouro</h2>
+            <span>Resumo final do dia a dia</span>
+          </div>
+          <div class="lesson-list" id="list-fim"></div>
         </div>
       </div>
     </div>
@@ -1305,12 +1314,12 @@ const AULAS = [
   { id: '12', trilha: 'op', file: '12-Garantia-de-produtos.mp4', titulo: 'Garantia de produtos', sub: 'Testes (20 min carga), nota, embalagem, conflito 50% e SAC', novo: true, pontos: ['Antes de aceitar: carregue o produto por no mínimo 20 minutos, averigue o funcionamento e comprove o defeito.', 'Exija nota fiscal (ou foto/comprovante), embalagem original e limpe com lenço/álcool mostrando e fotografando eventuais marcas.', 'Peça prazo de testes quando necessário (24h em compras de 3 a 7 dias; até 48h após 7 dias).', 'Eventual conflito com garantia negada: ofereça uma mercadoria nova pela metade do preço (50%) para resolver sem desgaste.', 'Registre com foto no grupo, lance saída no Hiper e entregue o flyer. SAC: (22) 98183-7583.'] },
   { id: '13', trilha: 'op', file: '13-Carregadores-e-energia.mp4', titulo: 'Carregadores e energia', sub: 'Potência, compatibilidade e como indicar', pontos: ['Identifique o padrão do aparelho (USB-C, Lightning, Turbo/PD) antes de indicar.', 'Explique a diferença entre carregadores econômicos e originais/turbo certificados.'] },
   { id: '14', trilha: 'op', file: '14-Peliculas-e-acessorios.mp4', titulo: 'Películas e acessórios', sub: 'Tipos de película, aplicação e venda casada', pontos: ['Conheça a diferença entre 3D, privacidade e hidrogel para indicar o melhor para cada cliente.', 'Sempre ofereça película e capa junto com trocas de tela ou celulares novos.'] },
-  { id: '15', trilha: 'op', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] },
+  { id: '20', trilha: 'op', file: '20-TV-Box-e-Repetidor-WiFi.mp4', titulo: 'TV Box e Repetidor Wi-Fi', sub: 'Como orientar o cliente na venda e evitar devoluções', novo: true, pontos: ['TV Box: opção de entrada via HDMI, mais simples/lenta e depende de boa internet; nunca prometa canais pagos ou apps grátis para sempre.', 'Para clientes que buscam mais velocidade e estabilidade, indique Fire Stick Lite ou Chromecast com Google TV.', 'Repetidor Wi-Fi: repete o sinal existente (não aumenta a velocidade da internet) e precisa ser ligado na tomada NO MEIO DO CAMINHO onde o sinal ainda chega bom — nunca onde o sinal já é zero.'] },
   { id: '16', trilha: 'pel', file: '16-Tipos-de-pelicula-e-precos.mp4', titulo: 'Películas: Vidro 5D e Hidrogel', sub: 'Preços (R$ 30 / R$ 50), 4 tipos de hidrogel, vantagens e desvantagens', novo: true, pontos: ['Vidro 5D: R$ 30 (Transparente ou Privacidade) — toque rígido de vidro e impacto direto; não adere bem em tela curva e pode atrapalhar biometria sônica.', 'Hidrogel (Máquina de Corte): R$ 50 em qualquer versão — Transparente, Fosca, Privacidade Transparente e Privacidade Fosca.', 'Hidrogel encaixa perfeitamente em telas curvas e auto-regenera micro-riscos; versões foscas/privacidade reduzem levemente o brilho.'] },
   { id: '17', trilha: 'pel', file: '17-Biometria-otico-e-sonico.mp4', titulo: 'Biometria na tela: Ótico vs Sônico', sub: 'Qual película funciona em cada sensor sem perder a digital', novo: true, pontos: ['Sensor Ultrassônico/Sônico (ex.: Samsung Linha S): película de Vidro 5D afeta/bloqueia a digital — indique Hidrogel Transparente (R$ 50).', 'Sensor Ótico (linha A, Motorola, Xiaomi, etc.): película Privacidade ou Fosca (mesmo hidrogel) interfere na luz do sensor.', 'Regra de ouro: sempre avise o cliente ANTES de aplicar se houver interferência na biometria.'] },
   { id: '18', trilha: 'pel', file: '18-Aplicacao-de-Vidro-5D.mp4', titulo: 'Aplicação de Vidro 5D (Passo a passo)', sub: 'Limpeza em 3 tempos, alinhamento, bolhas e resgate de poeira', novo: true, pontos: ['Limpeza em 3 tempos: lenço úmido → microfibra seca → adesivo tira-poeira conferindo contra a luz.', 'Segure pelas bordas sem tocar na cola e alinhe pelo alto-falante, câmera frontal e laterais.', 'Se entrar um cisco, levante de leve pela ponta sem dobrar o vidro e pesque com o adesivo.'] },
   { id: '19', trilha: 'pel', file: '19-Maquina-de-corte-e-Hidrogel.mp4', titulo: 'Máquina de Corte e Hidrogel', sub: 'Orientação da folha, telas retas e telas curvas', novo: true, pontos: ['Na máquina Mechanic E360 Max: folha de Celular/Smartwatch entra DEITADA (horizontal); folha de Tablet (200×300 mm) entra EM PÉ (vertical).', 'Tela reta: alinhe, levante metade 1 e espatule firme sem parar no meio; repita na metade 2 e retire o filme superior.', 'Tela curva: espatule o centro plano primeiro, molde as bordas curvas do centro para fora, firme com o pano e avise que micro-bolhas somem em 24–48h.'] },
-  { id: '20', trilha: 'op', file: '20-TV-Box-e-Repetidor-WiFi.mp4', titulo: 'TV Box e Repetidor Wi-Fi', sub: 'Como orientar o cliente na venda e evitar devoluções', novo: true, pontos: ['TV Box: opção de entrada via HDMI, mais simples/lenta e depende de boa internet; nunca prometa canais pagos ou apps grátis para sempre.', 'Para clientes que buscam mais velocidade e estabilidade, indique Fire Stick Lite ou Chromecast com Google TV.', 'Repetidor Wi-Fi: repete o sinal existente (não aumenta a velocidade da internet) e precisa ser ligado na tomada NO MEIO DO CAMINHO onde o sinal ainda chega bom — nunca onde o sinal já é zero.'] }
+  { id: '15', trilha: 'fim', file: '15-Regras-de-ouro.mp4', titulo: 'Regras de ouro', sub: 'Resumo final para não errar no dia a dia', pontos: ['Nunca use o app no nome de outro operador.', 'Foto de entrada e saída sempre no grupo Manutenção.', 'Receba a OS "Em envio para loja" antes de entregar e avise o cliente pelo WhatsApp.'] }
 ];
 
 const QUIZ = [
@@ -1939,7 +1948,8 @@ function selecionarAula(idx, autoPlay) {
   const a = AULAS[idx];
   const isDone = doneSet.has(a.id);
 
-  document.getElementById('st-num').textContent = `AULA ${a.id} DE ${AULAS.length}`;
+  const numSeq = String(idx + 1).padStart(2, '0');
+  document.getElementById('st-num').textContent = `AULA ${numSeq} DE ${AULAS.length}`;
   document.getElementById('st-badge').innerHTML = a.novo ? '<span class="tag-upd">Atualizado</span>' : '';
   document.getElementById('st-titulo').textContent = a.titulo;
   document.getElementById('st-sub').textContent = a.sub;
@@ -1968,9 +1978,10 @@ function selecionarAula(idx, autoPlay) {
 function rowHtml(a, idx) {
   const isDone = doneSet.has(a.id);
   const isPlaying = idx === aulaAtualIdx;
+  const numSeq = String(idx + 1).padStart(2, '0');
   return `
     <button type="button" class="lesson-row ${isDone ? 'done' : ''} ${isPlaying ? 'playing' : ''}" onclick="selecionarAula(${idx}, true)">
-      <div class="lr-num num">${a.id}</div>
+      <div class="lr-num num">${numSeq}</div>
       <div class="lr-main">
         <div class="lr-title-line">
           <span class="lr-title">${a.titulo}</span>
@@ -1996,13 +2007,16 @@ function renderListaAulas() {
   const lApp = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'app' && filtra(a));
   const lOp  = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'op' && filtra(a));
   const lPel = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'pel' && filtra(a));
+  const lFim = AULAS.map((a, i) => ({ a, i })).filter(({ a }) => a.trilha === 'fim' && filtra(a));
 
   document.getElementById('trilha-app').style.display = lApp.length ? '' : 'none';
   document.getElementById('trilha-op').style.display = lOp.length ? '' : 'none';
   document.getElementById('trilha-pel').style.display = lPel.length ? '' : 'none';
+  document.getElementById('trilha-fim').style.display = lFim.length ? '' : 'none';
   document.getElementById('list-app').innerHTML = lApp.map(({ a, i }) => rowHtml(a, i)).join('');
   document.getElementById('list-op').innerHTML  = lOp.map(({ a, i }) => rowHtml(a, i)).join('');
   document.getElementById('list-pel').innerHTML = lPel.map(({ a, i }) => rowHtml(a, i)).join('');
+  document.getElementById('list-fim').innerHTML = lFim.map(({ a, i }) => rowHtml(a, i)).join('');
 }
 
 function salvarVideos() {
